@@ -1,0 +1,548 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c1516"><title>Chess Royale — Битва за корону</title><meta name="description" content="Шахматы встречают магию. Тактические бои с картами, эликсиром и бонусами."><style>:root{--bg:#0b1214;--panel:#111d20;--line:#ffffff0d;--green:#c0f878;--mint:#65d8b4;--muted:#7c8e91;--text:#f0f4ee}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 45% 26%,#172c2c66,transparent 60%),var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;font-size:14px}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--green);outline-offset:4px}button{border:0}button:disabled{cursor:default;opacity:.5}.topbar{height:98px;max-width:1600px;margin:auto;padding:0 4%;display:flex;align-items:center;gap:44px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center;color:var(--text);text-decoration:none;font-family:Unbounded,sans-serif;font-size:17px;font-weight:800;letter-spacing:-.8px}.brand-mark{display:grid;place-items:center;color:var(--green);width:42px;height:48px;font-size:40px}.brand-light{color:var(--green);font-weight:400}.brand small{display:block;font:8px Manrope,sans-serif;letter-spacing:3.5px;color:#9ca9a5;margin-top:7px}.topbar nav{display:flex;height:100%;gap:34px;margin-left:30px}.nav-item{position:relative;background:none;color:#8a999b;padding:0 2px;font-weight:600}.nav-item.active{color:var(--green)}.nav-item.active:after{content:'';position:absolute;bottom:-1px;height:3px;background:var(--green);left:0;right:0}.nav-item span{background:#ffffff0a;font-size:11px;padding:2px 6px;margin-left:5px;border-radius:4px}.wallet{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:13px}.wallet i{height:20px;width:1px;background:#ffffff13;margin:0 10px}.coin{color:#f8cc67;font-size:23px}.gem{color:#a992f7;font-size:20px}.profile{position:relative;width:42px;height:42px;border:1px solid #5d776b;background:linear-gradient(130deg,#354a40,#162326);border-radius:13px;font-family:Unbounded;font-weight:600}.profile span{position:absolute;bottom:-7px;right:-5px;background:var(--green);color:#1b3021;border-radius:5px;font:10px Manrope;padding:1px 5px}main{max-width:1500px;margin:auto;padding:38px 4% 0}.page-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.eyebrow{font-size:10px;letter-spacing:2.1px;font-weight:800;color:#a0b79e;display:flex;align-items:center;gap:8px}.eyebrow>span{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #bdf77866}h1{font-family:Unbounded,Arial,sans-serif;font-size:34px;letter-spacing:-1.5px;margin:13px 0 10px;font-weight:600}h1>span{color:var(--green)}.page-heading p{margin:0;color:var(--muted);font-size:13px}.help-link{background:none;color:#b3bfbc;display:flex;align-items:center;gap:9px;font-size:12px}.help-link>span{border:1px solid #7b8c8766;width:20px;height:20px;border-radius:50%;display:grid;place-items:center}.game-layout{display:grid;grid-template-columns:240px minmax(350px,1fr) 260px;gap:25px;align-items:start}.section-label{font-size:10px;letter-spacing:1.25px;color:#91a19e;font-weight:700}.left-column>.section-label{padding:8px 0 18px}.mode{width:100%;position:relative;border:1px solid transparent;display:flex;align-items:center;gap:12px;text-align:left;background:#12202470;border-radius:11px;padding:18px 13px;margin-bottom:10px;transition:.2s}.mode:hover{background:#1a2c2b}.mode.selected{border-color:#9ed96a80;background:linear-gradient(100deg,#23372a,#172526)}.mode-icon{width:35px;height:39px;display:grid;place-items:center;font-size:28px;color:var(--green);background:#a5e16b0b;border-radius:7px}.mode-icon.purple{color:#bda0f7;background:#9b83cc10;font-size:36px}.mode-icon.gold{color:#e8c179;background:#ccac6b10;font-size:34px}.mode strong{font-size:12px;display:block}.mode small{display:block;font-size:10px;color:#8d9b9a;margin-top:7px}.radio{margin-left:auto;border:1px solid #61736e55;border-radius:50%;height:14px;width:14px;flex-shrink:0}.selected .radio{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 3px #26362a}.mode em{position:absolute;right:14px;top:8px;font-size:7px;font-style:normal;color:#e8c179;letter-spacing:1px}.loadout-panel{margin-top:32px;background:#101b1e;border:1px solid var(--line);padding:19px 15px 0;border-radius:12px}.loadout-panel .section-label{display:flex;justify-content:space-between}.loadout-panel .section-label span{color:#d6e1d7;letter-spacing:0}.mini-deck{display:flex;gap:7px;margin:20px 0 15px}.mini{flex:1;height:66px;border:1px solid #93bba826;background:linear-gradient(150deg,#2b493f,#17272c);border-radius:7px;position:relative;display:grid;place-items:center}.mini svg{width:36px;height:46px;filter:drop-shadow(0 5px 3px #0006)}.mini>span{position:absolute;bottom:-6px;left:-3px;font-size:9px;border-radius:50%;display:grid;place-items:center;width:17px;height:17px;background:#a68ce4;border:2px solid #172126;color:white}.deck-meta{display:flex;justify-content:space-between;font-size:10px;color:#8e9d9c;margin:20px 0 15px}.deck-meta i{font-style:normal;color:#b59ce8}.deck-meta strong{color:#cfc5e5}.text-button{width:100%;border-top:1px solid var(--line);background:none;text-align:left;color:#b9c9b7;font-size:11px;padding:14px 0}.text-button span{float:right;color:var(--green)}.tip{display:flex;gap:10px;margin-top:28px}.tip>span{color:#d3b97c;font-size:21px}.tip p{font-size:11px;color:#738580;line-height:1.9;margin:0}.tip b{display:block;color:#b2bfb1;font-weight:500;margin-bottom:6px}.local-label{font-size:9px;color:#617771;margin-top:28px;display:flex;align-items:center;gap:6px}.local-label span{background:#63846f;width:4px;height:4px;border-radius:50%}.arena-panel{border:1px solid #516a5c45;border-radius:15px;overflow:hidden;background:linear-gradient(140deg,#1b2b2c,#101c20);position:relative;box-shadow:0 20px 70px #0003}.arena-top{display:flex;align-items:center;justify-content:space-between;padding:17px 22px;border-bottom:1px solid #ffffff05}.arena-title{display:flex;align-items:center;gap:10px}.castle{color:#bbd7b8;font-size:25px}.arena-title strong{display:block;font-size:12px;font-weight:600}.arena-title small{font-size:8px;letter-spacing:1.8px;color:#819c8d;display:block;margin-top:5px}.arena-tools{display:flex;gap:8px}.arena-tools button{position:relative;display:grid;place-items:center;font-size:17px;width:29px;height:29px;border:1px solid #6c827a33;border-radius:7px;color:#8ca59b;background:#0d1b1e44}.mute-line{position:absolute;width:17px;height:1px;transform:rotate(-45deg);background:#8ca59b}.battle-stage{height:373px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#35514a45,transparent 65%)}#arena{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}.arena-vignette{pointer-events:none;position:absolute;inset:0;box-shadow:inset 0 0 65px #10202288}.opponent,.you{z-index:2;display:flex;position:absolute;left:21px;align-items:center;gap:8px;pointer-events:none}.opponent{top:14px}.avatar{height:30px;width:30px;border:1px solid #6bb18e77;border-radius:9px;background:linear-gradient(135deg,#3d6b50,#1b3430);display:grid;place-items:center;color:#c9e9c6;font-size:23px}.avatar.enemy{background:linear-gradient(135deg,#624844,#342b2c);border-color:#ae746659;color:#dbc7ac}.opponent b,.you b{font-size:10px;display:block}.opponent small,.you small{font-size:8px;color:#7e9991;display:block;margin-top:3px}.opponent>span{font-size:10px;color:#d4a99c;margin-left:7px}.you{bottom:17px}.you>span{font-size:10px;color:#bfe9ac;margin-left:7px}.timer{position:absolute;z-index:2;top:17px;right:22px;background:#0b181e99;border:1px solid #9cab8c22;padding:8px 13px;border-radius:6px;font-family:Unbounded;font-size:14px;color:#d0ddc6;letter-spacing:1px}.stage-tag{position:absolute;z-index:2;top:66px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:2px;color:#82998a}.battle-status{position:absolute;bottom:21px;right:20px;font-size:9px;color:#9caf9e;max-width:43%;text-align:right;pointer-events:none}.hand-section{padding:17px 22px 11px;background:#0c181c77;border-top:1px solid #ffffff07}.hand-head{display:flex;justify-content:space-between;font-size:8px;letter-spacing:1.1px;color:#8d9f96;margin-bottom:12px}.hand-head>span:last-child{letter-spacing:0;color:#627f75}.hand{display:flex;gap:10px}.card{position:relative;flex:1;min-width:0;height:109px;border-radius:9px;border:1px solid #86aa8b55;background:radial-gradient(ellipse at top,#4a70514d,transparent 80%),linear-gradient(140deg,#253d35,#152c2d);transition:transform .2s,border-color .2s;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;padding:5px 4px 8px;overflow:visible}.card:hover{transform:translateY(-5px);border-color:#b5ed8e}.card.chosen{transform:translateY(-7px);border-color:var(--green);box-shadow:0 0 16px #c3f27b20}.card.spell{background:radial-gradient(ellipse at top,#78649966,transparent 80%),linear-gradient(140deg,#303449,#242b36);border-color:#a48ad766}.card svg{position:absolute;top:4px;width:58px;height:70px;filter:drop-shadow(0 5px 4px #0007)}.card .cost{position:absolute;z-index:2;top:-7px;left:-5px;border:2px solid #c1a4f5;background:linear-gradient(#b997ee,#8260c1);height:23px;width:23px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}.card strong{font-size:10px;font-weight:600}.card small{font-size:7px;color:#8ea395;margin-top:4px}.card kbd{position:absolute;right:4px;top:4px;font-size:8px;color:#9fb7a166}.card.locked{filter:grayscale(.7);opacity:.55}.elixir-row{display:flex;align-items:center;gap:8px;margin-top:15px}.elixir-icon{font-size:21px;color:#ba96e9;text-shadow:0 0 10px #a97ae955}.elixir-row>strong{color:#dfcdf8;font-size:16px;min-width:35px}.elixir-row small{font-size:10px;color:#9c85bc;margin-left:3px}.elixir-track{display:flex;gap:4px;flex:1}.elixir-track i{height:10px;border-radius:2px;flex:1;background:#a486d61a;border:1px solid #b596db0c}.elixir-track i.filled{background:linear-gradient(#bc96eb,#8d6cc5);border-color:#c6a9e766;box-shadow:0 1px 7px #8b60b622}.elixir-label{font-size:7px;color:#9481ae;letter-spacing:1px;margin-left:3px}.battle-button{display:flex;width:calc(100% - 44px);margin:7px 22px 21px;align-items:center;justify-content:center;gap:12px;border:1px solid #d1ff9a;background:linear-gradient(105deg,#c0ef80,#a7dd6a);border-radius:9px;padding:15px;color:#21351f;font-weight:800;font-size:17px;box-shadow:0 5px 20px #a0d05b12;transition:.2s}.battle-button:hover{filter:brightness(1.1);transform:translateY(-1px)}.battle-button small{font-size:9px;font-weight:500;border-left:1px solid #3f5f4133;padding-left:12px}.league-card{border:1px solid #6e867537;background:radial-gradient(ellipse at top,#3d56422c,transparent 65%),#121e20;border-radius:12px;padding:21px 21px 17px;text-align:center}.league-card .section-label{font-size:9px}.league-emblem{height:116px;display:flex;align-items:center;justify-content:center;position:relative}.shield{width:62px;height:74px;border:3px solid #b2cbaa;background:linear-gradient(130deg,#667d59,#293d34 55%,#638364);clip-path:polygon(0 0,100% 0,95% 68%,50% 100%,5% 68%);font-size:49px;color:#e1ebc9;text-shadow:0 4px 4px #162e27;box-shadow:0 0 30px #8fc36a22}.laurel{font-size:73px;color:#839c6c;transform:rotate(-25deg);position:relative;top:13px;opacity:.8}.laurel.right{transform:scaleX(-1) rotate(-25deg)}.league-card h2{font-size:15px;margin:2px 0 8px}.league-card p{font-size:9px;color:#81928a;margin:0}.trophy-count{display:flex;align-items:center;justify-content:center;gap:7px;margin:20px 0 12px}.trophy-count>span{color:#d2bf86;font-size:21px}.trophy-count>b{font-family:Unbounded;font-size:22px;font-weight:500}.trophy-count>small{color:#667e75;font-size:11px;align-self:flex-end;margin-bottom:4px}.league-progress,.mission-track{height:5px;background:#ffffff08;border-radius:5px;overflow:hidden}.league-progress i{display:block;width:64%;height:100%;background:linear-gradient(90deg,#6b9752,#c3ee8a);border-radius:5px}.league-bottom{display:flex;justify-content:space-between;font-size:8px;color:#7f9487;margin-top:10px}.league-bottom span span{color:#c8ba89}.reward-card{margin-top:16px;border:1px solid #a08b532e;border-radius:12px;background:linear-gradient(125deg,#282c211f,#142022);padding:18px 16px 14px}.reward-top{display:flex;justify-content:space-between;align-items:center}.reward-top .section-label{font-size:8px;letter-spacing:1px}.pill{color:#c8db8c;background:#adc77214;border:1px solid #adc77220;font-size:7px;letter-spacing:.6px;padding:4px 6px;border-radius:4px}.reward-content{display:flex;align-items:center;gap:14px;margin:17px 0}.reward-content h3{font-size:11px;margin:0 0 7px}.reward-content p{font-size:8px;color:#7d9384;margin:0}.chest{width:48px;height:45px;position:relative;filter:drop-shadow(0 0 12px #b9a26420);transform:rotate(-7deg);flex-shrink:0}.chest-lid{position:absolute;top:4px;height:17px;left:1px;width:46px;border-radius:8px 8px 2px 2px;background:linear-gradient(#acaa70,#63694b);border:2px solid #c3bd7a}.chest-body{position:absolute;top:23px;left:1px;height:22px;width:46px;border-radius:2px 2px 5px 5px;background:linear-gradient(100deg,#536748,#273f32);border:2px solid #b2b079;border-top:3px solid #e1ca8b}.chest span{position:absolute;z-index:1;top:19px;left:17px;background:#d4bb75;color:#4f5433;font-size:13px;border-radius:2px;width:13px;height:17px;text-align:center}.reward-card>button{width:100%;border:1px solid #a5965a44;border-radius:6px;background:#d4c27008;color:#cfc28b;font-size:9px;display:flex;justify-content:space-between;padding:10px 11px}.mission-card{padding:20px 0;margin:6px 6px}.mission-heading{display:flex;justify-content:space-between;align-items:center}.mission-heading h3{font-size:10px;font-weight:600;margin:0}.mission-heading>span{font-size:9px;color:#a5b39d}.mission-card p{font-size:9px;color:#6f857c;margin:9px 0 14px}.mission-track{height:4px}.mission-track i{display:block;height:100%;background:#b9ed7c;width:0;transition:width .3s}.mission-footer{display:flex;justify-content:space-between;font-size:9px;color:#758e81;margin-top:12px}.mission-footer b{color:#cfc8e5}.mission-footer b span{color:#ac91db;margin-left:3px}.quote{margin:3px 6px;border-top:1px solid var(--line);padding-top:22px;font-size:14px;line-height:1.7;color:#8b9e8c;font-weight:500}.quote>span{display:block;margin-top:9px;letter-spacing:2px;font-size:7px;color:#536b5f}footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:34px;padding:22px 0 25px;color:#526a61;font-size:9px}footer>span:first-child{font-size:9px;color:#829587;letter-spacing:1px}footer i{font-style:normal;color:#4e655c;margin-left:10px;font-size:8px;letter-spacing:0}footer button{background:none;font-size:9px;color:#758a7e}.toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,20px);background:#263d30;border:1px solid #9cc77480;color:#e0f3ca;border-radius:10px;padding:14px 24px;z-index:100;opacity:0;pointer-events:none;transition:.25s;font-size:13px;text-align:center}.toast.visible{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}.modal-backdrop{position:fixed;inset:0;background:#040c10cc;backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:25px;z-index:50}.modal{position:relative;background:radial-gradient(ellipse at top right,#38523c33,transparent),#142124;border:1px solid #71977c55;border-radius:19px;padding:34px;max-width:650px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 30px 100px #0008}.close{position:absolute;right:15px;top:10px;font-size:27px;background:none;color:#91a298}.modal h2{font-family:Unbounded;font-size:23px;font-weight:500;line-height:1.5;margin:10px 0 15px}.modal p{color:#99ada0;line-height:1.9;font-size:13px}.modal .primary{padding:13px 24px;background:var(--green);border-radius:7px;color:#21351f;font-weight:800;margin-top:15px}.modal .eyebrow{font-size:9px}.steps{display:grid;gap:10px;margin-top:22px}.step{display:flex;align-items:center;gap:15px;background:#ffffff03;border:1px solid #ffffff07;border-radius:9px;padding:12px}.step>b{color:var(--green);font:22px Unbounded;width:25px}.step p{margin:0;font-size:12px}.collection-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}.collection-item{border:1px solid #76968344;border-radius:10px;background:#233d3555;padding:12px 6px;text-align:center;min-height:148px}.collection-item.equipped{border-color:#bbef79;background:#46633a33}.collection-item svg{height:65px;width:55px;display:block;margin:auto}.collection-item strong{display:block;font-size:11px}.collection-item small{display:block;margin-top:6px;color:#a5b39c;font-size:9px}.collection-item i{display:block;font-size:9px;font-style:normal;color:#bde58b;margin-top:8px}.stats-row{display:flex;gap:10px;margin:24px 0}.stats-row>div{background:#ffffff04;border:1px solid #ffffff09;border-radius:8px;padding:18px 10px;flex:1;text-align:center}.stats-row b{display:block;font:25px Unbounded;color:var(--green);margin-bottom:10px}.stats-row span{font-size:10px;color:#8ba28f}.settings-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #ffffff08}.settings-row button{background:#8dad6c22;border:1px solid #8dad6c55;padding:7px 12px;border-radius:5px}.result-icon{font-size:65px;text-align:center;color:var(--green);margin:0}.result{text-align:center}.result .eyebrow{justify-content:center}.result .stats-row{text-align:center}.reward-glow{animation:glow 2s infinite}@keyframes glow{50%{filter:brightness(1.4)}}@media(min-width:1450px){main{padding-top:45px}.battle-stage{height:425px}.card{height:120px}.card svg{width:67px;height:78px}.game-layout{grid-template-columns:260px minmax(350px,1fr) 280px;gap:30px}.mode strong{font-size:13px}.mode small{font-size:11px}.mode{padding:21px 15px}.topbar{padding:0 5%}main{padding-left:5%;padding-right:5%}}@media(max-width:1150px){.topbar{gap:22px;padding:0 3%}.topbar nav{gap:22px;margin-left:0}.game-layout{grid-template-columns:210px minmax(350px,1fr);gap:20px}.right-column{display:none}main{max-width:1050px}.battle-stage{height:400px}.mode strong{font-size:11px}.mode small{font-size:9px}.brand{font-size:14px}.wallet{font-size:11px}.page-heading{margin-bottom:26px}}@media(max-width:720px){.topbar{height:75px;gap:15px;padding:0 5%}.topbar nav{margin-left:auto}.nav-item{font-size:0}.nav-item[data-nav=arena]{display:none}.nav-item[data-nav=collection]{font-size:0}.nav-item[data-nav=collection]:before{content:'♟';font-size:24px}.nav-item[data-nav=progress]:before{content:'♜';font-size:24px}.nav-item span{display:none}.brand{font-size:13px;gap:5px}.brand small{font-size:6px;letter-spacing:2.4px}.brand-mark{font-size:31px;width:27px}.wallet{display:none}.profile{width:33px;height:33px;font-size:12px}.game-layout{display:flex;flex-direction:column;gap:17px}.page-heading{margin-bottom:22px}.page-heading h1{font-size:24px;letter-spacing:-1px}.eyebrow{font-size:8px;letter-spacing:1.2px}.page-heading p{font-size:10px}.help-link{font-size:0;align-self:flex-end;margin-bottom:4px}.help-link>span{font-size:12px}main{padding:27px 4% 0}.left-column{width:100%;display:flex;gap:7px}.left-column>.section-label,.loadout-panel,.tip,.local-label{display:none}.mode{margin:0;padding:12px 7px;gap:6px;border-radius:9px;flex:1;min-width:0;justify-content:center}.mode-icon{width:22px;font-size:22px;height:27px;background:none}.mode strong{font-size:8px;white-space:nowrap}.mode small{font-size:7px;margin-top:5px}.mode .radio{display:none}.mode em{display:none}.mode-icon.gold{font-size:26px}.mode-icon.purple{font-size:27px}.arena-panel{width:100%}.arena-top{padding:13px 16px}.arena-title strong{font-size:11px}.battle-stage{height:345px}.hand-section{padding:16px 15px 9px}.card{height:102px}.card strong{font-size:9px}.card small{font-size:7px}.hand{gap:8px}.card svg{width:52px;height:65px}.battle-button{width:calc(100% - 30px);margin:8px 15px 17px;padding:14px;font-size:16px}.battle-button small{font-size:8px}.hand-head{font-size:7px}.opponent,.you{left:14px}.timer{right:14px}.battle-status{font-size:8px;right:14px;max-width:37%}.stage-tag{font-size:6px;letter-spacing:1.3px}.right-column{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:12px}.league-card{padding:15px 10px}.league-card .section-label{font-size:7px}.league-emblem{height:85px}.shield{width:45px;height:56px;font-size:35px}.laurel{font-size:50px}.league-card h2{font-size:12px}.league-card p{font-size:7px}.trophy-count{margin:12px 0 8px}.trophy-count>b{font-size:18px}.reward-card{margin-top:0;padding:15px 10px;display:flex;flex-direction:column;justify-content:center}.reward-top{gap:4px}.reward-top .section-label{font-size:6px;letter-spacing:.6px}.pill{font-size:6px}.reward-content{flex-direction:column;gap:10px;text-align:center}.reward-content h3{font-size:10px}.reward-content p{font-size:7px}.reward-card>button{font-size:8px;padding:9px 6px}.mission-card,.quote{display:none}footer{margin-top:25px;padding:20px 0;font-size:7px}footer>span:nth-child(2){display:none}.collection-grid{grid-template-columns:repeat(2,1fr)}.modal{padding:28px 22px}.modal h2{font-size:20px}.toast{width:90%;font-size:11px}.elixir-label{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Readable controls and game information. */
+.mode strong{font-size:14px;line-height:1.4}.mode small{font-size:12px;line-height:1.4}.mode{padding-left:12px;padding-right:12px;gap:10px}.mode-icon{width:28px;flex-shrink:0}.mode .radio{position:absolute;right:10px;top:10px;width:9px;height:9px}.selected .radio{box-shadow:inset 0 0 0 2px #26362a}.section-label{font-size:11px}.mode em{display:none}.deck-meta{font-size:12px}.text-button{font-size:12px}.tip p{font-size:12px}.arena-title strong{font-size:14px}.arena-title small{font-size:10px}.opponent b,.you b{font-size:12px}.opponent small,.you small{font-size:10px}.opponent>span,.you>span{font-size:12px}.card strong{font-size:12px}.card small{font-size:9px}.hand-head{font-size:10px}.battle-status{font-size:11px}.stage-tag{font-size:9px}.battle-button small{font-size:11px}.league-card .section-label{font-size:10px}.league-card p{font-size:11px;line-height:1.6}.league-bottom{font-size:10px}.reward-top .section-label{font-size:9px}.reward-content h3{font-size:12px;line-height:1.5}.reward-content p{font-size:10px;line-height:1.6}.reward-card>button{font-size:11px}.mission-heading h3{font-size:12px}.mission-heading>span{font-size:11px}.mission-card p,.mission-footer{font-size:11px}.quote>span{font-size:9px}.collection-item strong{font-size:14px}.collection-item small,.collection-item i{font-size:11px}.modal p{font-size:14px}.step p{font-size:14px}.local-label{font-size:10px}footer{font-size:10px}
+@media(max-width:1150px) and (min-width:721px){.mode strong{font-size:12px}.mode small{font-size:10px}.card strong{font-size:11px}.card small{font-size:8px}.stage-tag{font-size:8px}.hand-head{font-size:9px}.battle-status{font-size:10px}}
+@media(max-width:720px){.mode{padding:11px 5px;gap:4px}.mode strong{font-size:9px}.mode small{font-size:8px}.mode-icon{width:18px;font-size:20px}.card strong{font-size:11px}.card small{font-size:8px}.hand-head{font-size:8px}.opponent b,.you b{font-size:11px}.opponent small,.you small{font-size:9px}.opponent>span,.you>span{font-size:10px}.battle-status{font-size:9px}.stage-tag{font-size:7px}.battle-button small{font-size:9px}.arena-title strong{font-size:12px}.league-card .section-label{font-size:8px}.league-card p{font-size:9px}.reward-top .section-label{font-size:7px}.reward-content h3{font-size:11px}.reward-content p{font-size:9px}.reward-card>button{font-size:9px}.collection-item strong{font-size:13px}footer{font-size:9px}}
+/* Full-window matches and the pre-match sequence. */
+.battle-only{display:none!important}body.battle-view{overflow:hidden}.battle-view .topbar,.battle-view .page-heading,.battle-view .left-column,.battle-view .right-column,.battle-view footer{visibility:hidden}.battle-view .battle-only{display:grid!important}.battle-view .arena-panel{position:fixed;inset:0;z-index:20;width:100%;height:100vh;height:100dvh;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% 35%,#385d4660,transparent 65%),#0b181b;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}.battle-view .arena-top{width:100%;max-width:1100px;flex-shrink:0;min-height:68px}.battle-view .battle-stage{flex:1;min-height:0;width:100%;max-width:1100px;height:auto;overflow:hidden;background:radial-gradient(ellipse at center,#36583c40,transparent 65%)}.battle-view #arena{object-fit:contain}.battle-view .arena-vignette{box-shadow:inset 0 0 60px #10202244}.battle-view .hand-section{width:min(100%,680px);flex-shrink:0;padding:12px 25px 18px;background:#0b181bcc;border-radius:15px 15px 0 0;border:1px solid #73865d22;border-bottom:0}.battle-view .card{height:112px}.battle-view .card svg{width:60px;height:72px}.battle-view .card strong{font-size:14px}.battle-view .card small{font-size:11px}.battle-view .hand-head{font-size:11px}.battle-view .elixir-row{margin-top:12px}.battle-view .elixir-track i{height:12px}.battle-view .battle-button{display:none}.battle-view.match-finished .battle-button{display:flex;width:min(calc(100% - 40px),630px);margin:8px 20px 14px;padding:10px;font-size:14px;flex-shrink:0}.battle-view .arena-tools button{width:38px;height:38px}.battle-view .arena-tools .lobby-button{width:auto;padding:0 12px;font-size:13px}.battle-view .opponent,.battle-view .you{left:26px}.battle-view .timer{right:26px;font-size:19px}.battle-view .opponent b,.battle-view .you b{font-size:14px}.battle-view .opponent small,.battle-view .you small{font-size:12px}.battle-view .opponent>span,.battle-view .you>span{font-size:14px}.battle-view .avatar{height:38px;width:38px;font-size:28px}.battle-view .battle-status{font-size:12px;right:26px;bottom:25px}.battle-view .stage-tag{font-size:10px;top:74px}.secondary{display:inline-block;margin:15px 0 0 12px;padding:12px 20px;border-radius:7px;border:1px solid #a9c77c55;background:#b7d58b08;color:#cbdbbd;font-weight:600}.matchmaking{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 40%,#234135e8,transparent 65%),#071315f5;overflow-y:auto}.match-card{width:min(100%,560px);text-align:center;padding:28px 30px;position:relative}.match-card>.eyebrow{justify-content:center;font-size:12px;letter-spacing:2px}.match-orbit{position:relative;width:140px;height:140px;margin:28px auto 22px;display:grid;place-items:center}.orbit-ring{position:absolute;inset:0;border:1px solid #b9f28033;border-top:2px solid #c4f18c;border-radius:50%;animation:orbit 2.3s linear infinite;box-shadow:0 0 35px #bde87e0b}.orbit-ring.second{inset:14px;border-color:#b9f28018;border-bottom-color:#b9f28088;animation-direction:reverse;animation-duration:3.5s}.match-crown{font-size:74px;color:#c8ef9c;text-shadow:0 0 40px #b8ed8566}.orbit-spark{position:absolute;right:-7px;top:53px;color:#d5e7a0;font-size:23px;animation:glow 2s infinite}.match-live{min-height:98px}.match-live h2{font-family:Unbounded,Arial,sans-serif;font-size:27px;font-weight:500;margin:0 0 15px;letter-spacing:-1px}.match-live p{font-size:14px;color:#9caf9c;margin:0;line-height:1.6}.match-versus{display:flex;align-items:center;justify-content:center;gap:32px;margin:24px 0}.match-player{display:flex;flex-direction:column;align-items:center;width:170px;min-width:0}.match-avatar{width:83px;height:93px;border:1px solid #bed88d66;border-radius:18px;background:linear-gradient(140deg,#59734a,#19362f);display:grid;place-items:center;font-size:64px;color:#d2edac;box-shadow:0 8px 25px #0004;margin-bottom:15px}.match-avatar.rival{background:linear-gradient(140deg,#49433a,#1d2825);color:#a8a897;border-color:#a2967244;font-size:44px}.match-player strong{font-size:14px;line-height:1.4}.match-player small{font-size:12px;color:#7f9686;margin-top:7px;line-height:1.5}.versus-mark{font:italic 18px Unbounded;color:#9caf80;margin-top:-40px}.match-info{font-size:13px;color:#a3b68b;margin:24px 0}.cancel-search{min-width:200px;border:1px solid #a1b78b55;background:#bdcc9308;padding:14px 23px;font-size:14px;border-radius:9px;color:#c5d4b5}.cancel-search:hover{background:#bdcc9315;border-color:#b1d187}.match-footnote{color:#698473;font-size:12px;margin:18px 0 0}.match-countdown{font:500 72px Unbounded;color:#c7f28e;text-shadow:0 0 55px #bdec7c44;margin:8px 0 18px}.opponent-found .match-avatar.rival{border-color:#d1b484aa;color:#f0d6a9;background:linear-gradient(140deg,#6a5540,#302e23);font-size:64px;box-shadow:0 0 35px #e5bc6d19}.opponent-found .orbit-ring{border-color:#d1e9a455;animation-duration:5s}.counting-down .match-orbit{display:none}.counting-down .match-live{min-height:0}.counting-down .match-live p{font-size:0}.counting-down .match-live h2{margin-bottom:30px}.counting-down .match-info{margin-top:0}@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:720px){.battle-view .arena-top{padding:10px 14px;min-height:60px}.battle-view .arena-title strong{font-size:11px}.battle-view .arena-title .castle{display:none}.battle-view .arena-tools{gap:6px}.battle-view .arena-tools button{width:32px;height:32px}.battle-view .arena-tools .lobby-button{font-size:12px;padding:0 9px}.battle-view .hand-section{padding:11px 14px 14px;border-radius:12px 12px 0 0}.battle-view .card{height:99px}.battle-view .card svg{width:50px;height:59px}.battle-view .card strong{font-size:12px}.battle-view .card small{font-size:9px}.battle-view .hand-head{font-size:9px}.battle-view .opponent,.battle-view .you{left:14px}.battle-view .opponent b,.battle-view .you b{font-size:12px}.battle-view .opponent small,.battle-view .you small{font-size:10px}.battle-view .opponent>span,.battle-view .you>span{font-size:11px;margin-left:2px}.battle-view .avatar{height:30px;width:30px;font-size:24px}.battle-view .timer{font-size:14px;right:14px}.battle-view .battle-status{font-size:10px;right:14px;bottom:24px}.battle-view .stage-tag{font-size:7px;top:68px}.match-card{padding:15px 0}.match-card>.eyebrow{font-size:10px}.match-live h2{font-size:22px}.match-orbit{width:110px;height:110px;margin:24px auto}.match-crown{font-size:60px}.orbit-spark{top:40px}.match-versus{gap:12px;margin:20px 0}.match-player{width:135px}.match-player strong{font-size:12px}.match-player small{font-size:10px}.match-avatar{width:70px;height:80px;font-size:54px}.match-avatar.rival,.opponent-found .match-avatar.rival{font-size:54px}.match-countdown{font-size:64px}.match-live p,.match-info{font-size:12px}.secondary{margin-left:7px;padding:12px 16px}}
+@media(max-height:570px) and (min-width:600px){.battle-view .arena-top{position:absolute;top:0;left:0;width:calc(100% - 245px);z-index:2;border:0;min-height:45px;padding:8px 18px}.battle-view .arena-panel{flex-direction:row}.battle-view .battle-stage{width:calc(100% - 245px);height:100%;max-width:none}.battle-view .hand-section{width:245px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:14px;border-radius:0;border:0;border-left:1px solid #a4c47b22}.battle-view .hand{display:grid;grid-template-columns:1fr 1fr;gap:10px}.battle-view .card{height:100px}.battle-view .card svg{width:48px;height:58px}.battle-view .card strong{font-size:11px}.battle-view .card small{font-size:8px}.battle-view .hand-head{font-size:9px;line-height:1.6}.battle-view .hand-head>span:last-child{display:none}.battle-view .elixir-label{display:none}.battle-view .opponent{top:65px}.battle-view .timer{top:65px}.battle-view .stage-tag{display:none}.battle-view .you{bottom:15px}.battle-view .battle-status{bottom:20px;font-size:10px}.match-card{padding:8px 20px}.match-orbit{width:70px;height:70px;margin:12px auto}.match-crown{font-size:43px}.orbit-spark{top:22px}.match-live{min-height:62px}.match-live h2{font-size:20px;margin-bottom:7px}.match-live p{font-size:12px}.match-versus{margin:10px 0}.match-avatar{width:45px;height:50px;font-size:35px;margin-bottom:7px}.match-avatar.rival,.opponent-found .match-avatar.rival{font-size:35px}.match-player small{font-size:10px;margin-top:4px}.match-info{margin:12px 0;font-size:12px}.match-footnote{margin:9px 0 0;font-size:10px}.cancel-search{padding:10px 20px}.match-countdown{font-size:45px;margin:0 0 8px}.counting-down .match-live h2{margin-bottom:12px}.counting-down .match-live{min-height:0}.battle-view.match-finished .battle-button{display:none}}
+@media(prefers-reduced-motion:reduce){.orbit-ring{animation:none}}
+
+.match-card{margin:auto}
+
+/* Storybook arena and tactile cards. */
+.battle-stage,.battle-view .battle-stage{
+  background:linear-gradient(#75bed6 0%,#b6e7c9 48%,#60a7a4);
+}
+.battle-stage .opponent,.battle-stage .you,.battle-stage .battle-status,.battle-stage .stage-tag{
+  color:#fff9df;background:#17334aeb;border:1px solid #b3e5e555;border-radius:12px;padding:6px 10px;
+}
+.battle-stage .opponent small,.battle-stage .you small{color:#c1ded6}
+.battle-stage .stage-tag{width:max-content;max-width:85%;margin:auto;padding:4px 10px}
+.battle-stage .timer{background:#273e53;color:#fff2aa;border:2px solid #203447}
+.battle-stage .arena-vignette{box-shadow:inset 0 -18px 40px #23546722}
+.card,.mini{background:radial-gradient(ellipse at 50% 28%,#4a9e91,#286b69 56%,#1e4c56);border:2px solid #7cbba4;box-shadow:inset 0 2px #b5ebd64d,0 3px #152f3a}
+.card.spell{background:radial-gradient(ellipse at 50% 28%,#766dc6,#514b89 63%,#363c69);border-color:#ad9ee9}
+.card small{color:#d9e5dc}.card.spell small{color:#e2defa}.card strong{text-shadow:0 2px #233442}
+.card.combo-ready{outline:3px solid #ffce55;outline-offset:1px;animation:combo-glimmer .75s ease-in-out infinite alternate}
+#handHint{color:#decfa3;font-weight:700}
+.battle-button,.modal .primary{background:linear-gradient(#ffda76,#ffb54a);border:2px solid #ffdf90;color:#392f38;box-shadow:0 4px #92643c}
+.download-game{font-size:12px;color:#c6dfa6;text-underline-offset:3px}
+@keyframes combo-glimmer{to{box-shadow:0 0 18px #ffd961aa}}
+@media(prefers-reduced-motion:reduce){.card.combo-ready{animation:none}}
+@media(max-width:480px){.battle-stage .battle-status{font-size:8px;padding:5px}.battle-stage .you{padding:4px 6px}.battle-stage .stage-tag{font-size:6px}.battle-stage .opponent b,.battle-stage .you b{font-size:10px}}
+
+/* A colourful storybook look across the whole game. */
+:root{--bg:#276b7c;--panel:#315f70;--line:#bde5d24a;--green:#ffdf7a;--mint:#91e6c5;--muted:#d0e9df;--text:#fff8dd}
+body{background:radial-gradient(ellipse at 50% 0%,#91d8dd,#4b9eae 46%,#347c8f);color:#fff9e8}
+.topbar{background:#275d70e8;border-bottom:4px solid #204b60;max-width:none;padding-left:max(4%,calc((100% - 1450px)/2));padding-right:max(4%,calc((100% - 1450px)/2))}
+.brand-mark{color:#ffdb76;text-shadow:0 3px #a97245}.brand-light,.nav-item.active{color:#ffdf7a}.nav-item{color:#d0ece4}.nav-item.active:after{background:#ffdf7a}
+.page-heading h1{text-shadow:0 3px #357185}.page-heading p,.eyebrow{color:#e1f2de}.eyebrow>span{background:#ffe47b}
+.mode{background:linear-gradient(135deg,#478e97,#347783);border:2px solid #a8dac4;border-radius:14px;box-shadow:0 4px #235f6c}.mode:hover{background:#58a89e}.mode.selected{background:linear-gradient(135deg,#91c76b,#579a70);border-color:#ffdd81;box-shadow:0 4px #387a6e}
+.mode strong,.mode small{color:#fff9e8}.mode-icon{color:#ffdc77;background:#ffffff1c}.mode-icon.purple{color:#e6c6ff}.mode-icon.gold{color:#ffdd81}.selected .radio{border-color:#fff4b1;background:#ffdc77;box-shadow:inset 0 0 0 2px #60966e}
+.loadout-panel,.league-card,.reward-card{background:linear-gradient(145deg,#428b94,#2c7180);border:2px solid #9fd8c4;border-radius:15px;box-shadow:0 5px #276477}
+.section-label,.loadout-panel .section-label,.league-card .section-label{color:#e3f1db}.deck-meta,.tip p,.league-card p,.mission-card p,.quote,.local-label{color:#deeee1}.tip b,.text-button{color:#fff4cf}.tip>span{color:#ffe289}
+.arena-panel{border:3px solid #b2dbb8;border-radius:18px;box-shadow:0 8px #275f70,0 20px 45px #24516866;background:#387b85}.arena-top{background:#387b85}.arena-title small{color:#d3eadd}.castle{color:#ffdf7a}.arena-tools button{background:#285d6b;border:2px solid #91c8b3;color:#f9edc5}.hand-section{background:#285d6b;border-color:#91c8b366}
+.league-card h2,.reward-content h3,.mission-heading h3{color:#fff9e7}.league-card p,.reward-content p{color:#d4ebd7}.league-progress,.mission-track{background:#153f5277}.league-bottom,.mission-footer{color:#d2e9da}.league-progress i,.mission-track i{background:linear-gradient(90deg,#ffe389,#ffa94f)}
+.reward-card{background:linear-gradient(145deg,#638c76,#347782)}.pill{background:#ffe58a;color:#5c5434;border-color:#fff2b5}.reward-card>button{background:#ffce69;color:#493b32;border:2px solid #ffe49e;font-weight:800}.reward-content p{line-height:1.5}.mission-card{background:#306e7cbf;border:2px solid #97d0b5;border-radius:15px;padding:16px;margin:14px 0}.quote{border-color:#bae3c066}.quote>span{color:#ddedcd}
+footer{color:#d1e7d4;border-color:#b5deca77}footer>span:first-child,footer button,.download-game{color:#f3f3d8}.download-game{font-weight:700}
+.modal-backdrop{background:#12394ccf}.modal{background:linear-gradient(145deg,#4a9595,#2b687c);border:3px solid #ade0c4;box-shadow:0 8px #24576a,0 30px 100px #12384499}.modal p{color:#e3f1e4}.close{color:#fff4d4}.modal .eyebrow{color:#ffe799}.step,.stats-row>div{background:#27667799;border:2px solid #93ccae66}.step>b,.stats-row b{color:#ffdc7a}.collection-item{background:#326e80;border:2px solid #8cc9b0}.collection-item.equipped{background:#609c75;border-color:#ffde7a}.collection-item small{color:#e4f1db}.collection-item i{color:#fff0a6}.secondary{background:#286476;border:2px solid #afe0c2;color:#fff8df}
+.matchmaking{background:radial-gradient(ellipse at 50% 24%,#7dcac4,#428f9c 58%,#296c80)}.match-live h2{text-shadow:0 3px #37778a}.match-live p,.match-info,.match-footnote{color:#e0f4df}.match-avatar{background:linear-gradient(#75ca9e,#3a9588);border:3px solid #d4ebaa;box-shadow:0 5px #286c70}.match-avatar.rival{background:linear-gradient(#d69b75,#a85c58);border-color:#f5cb91}.opponent-found .match-avatar.rival{background:linear-gradient(#efaa7a,#b55e52);border-color:#ffe1a4}.match-player small{color:#e1efdd}.versus-mark,.match-crown{color:#ffe38b}.cancel-search{background:#317987;border:2px solid #b8e2c5;color:#fff6dc}.match-countdown{color:#ffe587;text-shadow:0 4px #8c7453}
+.battle-view .arena-panel{background:radial-gradient(ellipse at 50% 35%,#7cc6ac,#347c8d 70%)}.battle-view .hand-section{background:#285d6bf2;border:2px solid #91c8b3;border-bottom:0}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Game lobby */
+body:not(.battle-view){min-height:100vh;background:radial-gradient(ellipse at 50% 28%,#378cc0 0%,#1a5a8d 60%,#102e54 100%);color:#fff;font-family:Manrope,Arial,sans-serif}
+body:not(.battle-view) .topbar{height:74px;max-width:600px;margin:auto;padding:8px 14px;background:linear-gradient(#205b96,#183c6b);border:3px solid #102950;border-top:0;border-radius:0 0 15px 15px;box-shadow:0 5px 0 #0b284c;gap:10px}
+body:not(.battle-view) .brand{font-size:12px;gap:4px;order:1;letter-spacing:-.5px;text-shadow:0 2px #152f50}
+body:not(.battle-view) .brand-mark{width:26px;font-size:31px;color:#ffdf71}
+body:not(.battle-view) .brand small{display:none}
+body:not(.battle-view) .wallet{order:2;gap:4px;margin-left:auto;padding:7px 9px;background:#102c52;border:2px solid #4d8ec2;border-radius:10px;font-size:12px;white-space:nowrap}
+body:not(.battle-view) .wallet i{margin:0 3px}
+body:not(.battle-view) .profile{order:0;flex-shrink:0;width:45px;height:45px;background:linear-gradient(#95bfff,#4675ca);border:3px solid #f0d281;color:#fff;text-shadow:0 2px #2a4076}
+body:not(.battle-view) .topbar nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,600px);height:70px;display:flex;justify-content:space-around;gap:0;margin:0;padding:5px 8px 7px;background:linear-gradient(#345b8b,#1b385f);border:3px solid #102950;border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -4px #4b80ac}
+body:not(.battle-view) .nav-item{font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;color:#d5e8f3;text-shadow:0 2px #172e56}
+body:not(.battle-view) .nav-item:before{display:block;font-size:25px;line-height:28px}
+body:not(.battle-view) .nav-item[data-nav=arena]:before{content:'⚔'}
+body:not(.battle-view) .nav-item[data-nav=collection]:before{content:'♟'}
+body:not(.battle-view) .nav-item[data-nav=progress]:before{content:'♜'}
+body:not(.battle-view) .nav-item.active{color:#ffe37e;background:#5b92c5;border-radius:9px;box-shadow:inset 0 0 0 2px #8dbfe1}
+body:not(.battle-view) .nav-item.active:after,body:not(.battle-view) .nav-item span{display:none}
+body:not(.battle-view) main{max-width:600px;padding:10px 12px 95px;margin:auto}
+body:not(.battle-view) .page-heading{height:32px;display:flex;margin:0 0 7px;align-items:center;justify-content:space-between}
+body:not(.battle-view) .page-heading h1{font-size:16px;letter-spacing:0;margin:0;color:#fff4c6;text-shadow:0 2px #153e66}
+body:not(.battle-view) .page-heading .eyebrow,body:not(.battle-view) .page-heading p{display:none}
+body:not(.battle-view) .help-link{font-size:11px;color:#fff1c2;padding:5px 9px;background:#315e8c;border:2px solid #8db5d1;border-radius:8px}
+body:not(.battle-view) .game-layout{display:flex;flex-direction:column;gap:9px}
+body:not(.battle-view) .arena-panel{order:0;width:100%;border:4px solid #8fc5d3;border-radius:18px;background:#285d8a;box-shadow:0 6px #12335f,0 12px 20px #07254a66;overflow:hidden}
+body:not(.battle-view) .arena-top{padding:8px 14px;background:linear-gradient(#4c93b0,#2e6a8b);border-bottom:3px solid #245879}
+body:not(.battle-view) .arena-title strong{font-size:13px;text-shadow:0 2px #26546a}
+body:not(.battle-view) .arena-title small{font-size:9px;color:#d8ffea}
+body:not(.battle-view) .arena-tools #pause{display:none}
+body:not(.battle-view) .battle-stage{height:clamp(210px,36vh,380px);background:#89cfd8}
+body:not(.battle-view) .battle-stage canvas{object-fit:contain}
+body:not(.battle-view) .battle-stage .opponent,body:not(.battle-view) .battle-stage .you,body:not(.battle-view) .battle-stage .timer,body:not(.battle-view) .battle-stage .stage-tag,body:not(.battle-view) .battle-stage .battle-status{display:none}
+body:not(.battle-view) .hand-section{display:none}
+body:not(.battle-view) .battle-button{display:flex;width:min(260px,75%);margin:4px auto 16px;padding:12px 14px;background:linear-gradient(#ffe984,#ffb830);border:3px solid #ffedaa;border-radius:12px;box-shadow:0 5px #a95c1c,0 7px #17416a;color:#5b351d;font-size:20px;text-shadow:0 1px #fff4bc}
+body:not(.battle-view) .battle-button small{display:none}
+body:not(.battle-view) .left-column{order:1;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+body:not(.battle-view) .left-column>.section-label,body:not(.battle-view) .tip,body:not(.battle-view) .local-label,body:not(.battle-view) .deck-meta{display:none}
+body:not(.battle-view) .mode{margin:0;min-height:64px;padding:7px 5px;gap:4px;justify-content:center;background:linear-gradient(#5798c7,#296694);border:2px solid #8ac4df;border-radius:10px;box-shadow:0 4px #123d6a;text-align:center}
+body:not(.battle-view) .mode.selected{background:linear-gradient(#f9d671,#d48d32);border-color:#fff0a3;box-shadow:0 4px #925d27}
+body:not(.battle-view) .mode .mode-icon{font-size:24px;width:23px;background:none}
+body:not(.battle-view) .mode strong{font-size:10px;line-height:1.2;color:white;text-shadow:0 2px #315878}
+body:not(.battle-view) .mode small{font-size:9px;line-height:1.15;color:#eaf7f2;margin-top:3px}
+body:not(.battle-view) .mode .radio{display:none}
+body:not(.battle-view) .loadout-panel{grid-column:1 / -1;display:flex;align-items:center;gap:9px;width:100%;margin:2px 0 0;padding:7px 10px;background:linear-gradient(#3f78a4,#285981);border:2px solid #8ab8d4;box-shadow:0 4px #173f68;border-radius:12px}
+body:not(.battle-view) .loadout-panel .section-label{font-size:10px;max-width:60px;line-height:1.3;color:#fff}
+body:not(.battle-view) .loadout-panel .section-label span{display:none}
+body:not(.battle-view) .mini-deck{flex:1;justify-content:center;gap:5px;margin:0}
+body:not(.battle-view) .mini{flex:0 1 48px;height:45px}
+body:not(.battle-view) .mini svg{height:38px;width:35px}
+body:not(.battle-view) .text-button{width:auto;padding:8px;border:2px solid #a9d4e5;border-radius:8px;background:#467ca3;white-space:nowrap;font-size:10px}
+body:not(.battle-view) .text-button span{display:none}
+body:not(.battle-view) .right-column{order:2;width:100%;display:flex;gap:8px;align-items:stretch}
+body:not(.battle-view) .league-card{flex:1;display:flex;align-items:center;gap:7px;text-align:left;padding:8px 10px;background:linear-gradient(#4592a7,#276983);border:2px solid #a2d4d3;border-radius:11px;box-shadow:0 4px #164760}
+body:not(.battle-view) .league-card .section-label,body:not(.battle-view) .league-card p,body:not(.battle-view) .league-card .league-progress,body:not(.battle-view) .league-card .league-bottom,body:not(.battle-view) .laurel{display:none}
+body:not(.battle-view) .league-emblem{height:auto}.league-card .shield{width:35px;height:43px;font-size:26px}
+body:not(.battle-view) .league-card h2{font-size:11px;line-height:1.2;margin:0}
+body:not(.battle-view) .trophy-count{margin:0 0 0 auto;gap:3px}
+body:not(.battle-view) .trophy-count b{font-size:15px}.trophy-count small{display:none}
+body:not(.battle-view) .reward-card{flex:1;margin:0;padding:7px 9px;display:flex;align-items:center;gap:7px;background:linear-gradient(#a58055,#77513d);border:2px solid #e0bc7e;border-radius:11px;box-shadow:0 4px #563c31}
+body:not(.battle-view) .reward-top,body:not(.battle-view) .reward-content>div:not(.chest),body:not(.battle-view) .mission-card,body:not(.battle-view) .quote{display:none}
+body:not(.battle-view) .reward-content{margin:0;display:block}
+body:not(.battle-view) .chest{transform:scale(.7);transform-origin:center;width:38px}
+body:not(.battle-view) .reward-card>button{flex:1;width:auto;display:block;text-align:center;font-size:10px;padding:7px 4px;line-height:1.25}
+body:not(.battle-view) .reward-card>button span{display:block}
+body:not(.battle-view) footer{display:flex;justify-content:center;gap:15px;margin:2px 0;padding:5px 0;border:0}
+body:not(.battle-view) footer>span{display:none}
+body:not(.battle-view) footer a,body:not(.battle-view) footer button{font-size:10px;color:#deeff4}
+@media(max-width:720px){body:not(.battle-view) .topbar nav{gap:0}body:not(.battle-view) .nav-item[data-nav=arena]{display:flex}body:not(.battle-view) .nav-item[data-nav=collection],body:not(.battle-view) .nav-item[data-nav=progress]{font-size:12px}body:not(.battle-view) .wallet{display:flex}body:not(.battle-view) .brand{font-size:10px}body:not(.battle-view) .profile{width:40px;height:40px}body:not(.battle-view) .battle-stage{height:clamp(190px,30vh,270px)}body:not(.battle-view) .mode strong{font-size:9px}body:not(.battle-view) .mode small{font-size:8px}body:not(.battle-view) .right-column{display:flex}body:not(.battle-view) .league-card h2{font-size:10px}}
+.trophy-road{display:grid;gap:8px;margin:16px 0}.road-reward{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid #91bbce88;border-radius:10px;background:#24536e99}.road-reward.unlocked{border-color:#ffd876;background:#5c875d99}.road-trophy{min-width:85px;color:#fff0b0}.road-reward strong{margin-left:auto;color:#ffe594}.road-reward button{min-width:90px;padding:8px 10px;border:2px solid #ffe6a5;border-radius:7px;background:#ffc35c;color:#4c371e;font-weight:800}.road-reward button:disabled{background:#415d71;border-color:#7794a1;color:#e4e8e0;opacity:.8}
+</style><style>.account-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 30%,#5faec3,#1a4a78 75%);overflow:auto}.account-overlay[hidden]{display:none}.account-card{width:min(100%,390px);padding:28px;background:linear-gradient(#508ab2,#2b5d88);border:4px solid #a3d1e1;border-radius:22px;box-shadow:0 8px #173b65,0 20px 45px #102c4e77;text-align:center;color:#fff}.account-crown{font-size:55px;color:#ffdb70;text-shadow:0 4px #91612d}.account-brand{font-weight:900;letter-spacing:3px;color:#ffdf84}.account-card h1{font-size:22px;letter-spacing:0;margin:15px 0 8px}.account-card p{color:#ebf5e8;line-height:1.5}.account-card label{display:block;text-align:left;font-size:13px;font-weight:800;margin:14px 0;color:#fff4d1}.account-card input{display:block;width:100%;margin-top:7px;padding:13px;background:#f6f9e8;border:3px solid #9dcdd2;border-radius:10px;color:#1c3650;font:16px Manrope,Arial,sans-serif}.account-card input:focus{outline:3px solid #ffe17f}.account-submit{width:100%;padding:13px;background:linear-gradient(#ffe57f,#ffb63c);border:3px solid #fff0af;border-radius:11px;box-shadow:0 4px #9e5d26;color:#51351e;font-size:16px;font-weight:900}.account-card #account-switch{background:none;color:#eaf7ef;text-decoration:underline;padding:18px 5px 4px}.account-card #account-error{color:#fff0bf;background:#9f433e;border-radius:8px;font-weight:700}.account-card #account-error:empty{display:none}.account-logout{color:#fff4d1;background:#376d92;border:1px solid #b4d4dc;border-radius:6px;padding:4px 10px}
+</style></head><body>
+<header class="topbar"><a class="brand" href="./" aria-label="Chess Royale, главная"><span class="brand-mark">♜</span><span>CHESS<span class="brand-light">ROYALE</span><small>THE CROWN IS YOURS</small></span></a><nav><button class="nav-item active" data-nav="arena">Арена</button><button class="nav-item" data-nav="collection">Коллекция <span>8</span></button><button class="nav-item" data-nav="progress">Достижения</button></nav><div class="wallet"><span class="coin">✦</span><b id="gold">1 250</b><i></i><span class="gem">◆</span><b id="gems">80</b></div><button class="profile" id="profile" aria-label="Профиль игрока">N<span>7</span></button></header>
+<main><section class="page-heading"><div><div class="eyebrow"><span></span> НОВЫЙ СЕЗОН · ЭПОХА КОРОЛЕЙ</div><h1>Битва за корону<span>.</span></h1><p>Шахматная стратегия. Магия настоящего боя.</p></div><button class="help-link" id="help"><span>?</span> Как играть</button></section>
+<div class="game-layout"><aside class="left-column"><div class="section-label">ВЫБЕРИ СВОЙ РЕЖИМ</div><button class="mode selected" data-mode="classic"><span class="mode-icon">⚔</span><span><strong>Королевская битва</strong><small>Стратегия решает всё</small></span><i class="radio"></i></button><button class="mode" data-mode="blitz"><span class="mode-icon purple">ϟ</span><span><strong>Блиц</strong><small>Эликсир ×2 · 90 секунд</small></span><i class="radio"></i></button><button class="mode" data-mode="chaos"><span class="mode-icon gold">✧</span><span><strong>Магический хаос</strong><small>Бонусы меняют правила</small></span><i class="radio"></i><em>FUN</em></button>
+<div class="loadout-panel"><div class="section-label">ТВОЯ КОЛОДА <span>4 / 4</span></div><div class="mini-deck" id="miniDeck"></div><div class="deck-meta"><span><i>◆</i> Средний эликсир</span><strong id="average">3.5</strong></div><button class="text-button" id="editDeck">Изменить колоду <span>＋</span></button></div>
+<div class="tip"><span>✦</span><p><b>Комбо «Ледяной наскок»</b>Сыграй коня, а затем заморозку за 8 секунд. Лёд продержится на 2 секунды дольше.</p></div><div class="local-label"><span></span> Игра против ИИ · прогресс на устройстве</div></aside>
+<section class="arena-panel"><div class="arena-top"><div class="arena-title"><span class="castle">♜</span><div><strong>Изумрудная цитадель</strong><small>АРЕНА 01</small></div></div><div class="arena-tools"><button id="leaveBattle" class="battle-only lobby-button" title="Вернуться в лобби" aria-label="Вернуться в лобби">Лобби</button><button id="fullscreen" class="battle-only" title="На весь экран" aria-label="На весь экран">⛶</button><button id="sound" title="Включить звук" aria-label="Включить звук">♫<span class="mute-line"></span></button><button id="pause" title="Пауза" aria-label="Пауза">Ⅱ</button></div></div><div class="battle-stage"><div class="opponent"><div class="avatar enemy">♚</div><div><b>Чёрный рыцарь</b><small>Соперник · ИИ</small></div><span id="enemyLife">♥ 1 600</span></div><div class="timer" id="timer">03:00</div><div class="stage-tag" id="stageTag">ТВОЯ СТРАТЕГИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div><canvas id="arena" width="1000" height="760" tabindex="0" aria-label="Поле боя. Выберите карту и нажмите на подсвеченную клетку своей половины."></canvas><div class="arena-vignette"></div><div class="you"><div class="avatar">♔</div><div><b>Твой отряд</b><small>Нефритовая гвардия</small></div><span id="playerLife">1 600 ♥</span></div><div class="battle-status" id="battleStatus">Размести фигуры. Свергни короля.</div></div>
+<div class="hand-section"><div class="hand-head"><span>БОЕВАЯ КОЛОДА</span><span id="handHint">Выбери карту, затем клетку</span></div><div class="hand" id="hand"></div><div class="elixir-row"><span class="elixir-icon">◆</span><strong><span id="elixirNum">6</span><small>/10</small></strong><div class="elixir-track" id="elixirTrack"></div><span class="elixir-label">ЭЛИКСИР</span></div></div><button class="battle-button" id="start">⚔ <span>Найти бой</span><small id="startMeta">3 минуты · 1 на 1</small></button></section>
+<aside class="right-column"><div class="league-card"><div class="section-label">ТВОЙ ПУТЬ К ВЕРШИНЕ</div><div class="league-emblem"><div class="laurel left">❧</div><div class="shield">♜</div><div class="laurel right">❧</div></div><h2>Нефритовая лига</h2><p>Каждая победа — шаг к легенде</p><div class="trophy-count"><span>♜</span><b id="trophies">320</b><small>/ 500</small></div><div class="league-progress"><i id="trophyProgress"></i></div><div class="league-bottom"><span>Лига I</span><span>Лига II <span>♜</span></span></div></div>
+<div class="reward-card"><div class="reward-top"><span class="section-label">ЕЖЕДНЕВНЫЙ БОНУС</span><span class="pill">ГОТОВО</span></div><div class="reward-content"><div class="chest"><div class="chest-lid"></div><div class="chest-body"></div><span>✦</span></div><div><h3>Сокровища короля</h3><p>Немного магии для победы</p></div></div><button id="claim">Забрать награду <span>+150 ✦</span></button></div>
+<div class="mission-card"><div class="mission-heading"><h3>Разогрев перед битвой</h3><span id="missionCount">0 / 3</span></div><p>Сыграй 3 боя в любом режиме</p><div class="mission-track"><i id="missionProgress"></i></div><div class="mission-footer"><span>Награда</span><b>30 <span>◆</span></b></div></div><div class="quote">«Победа начинается<br>за один ход до боя»<span>КОДЕКС КОРОЛЕЙ</span></div></aside></div><footer><span>CHESS ROYALE <i>© 2026</i></span><span>Планируй как гроссмейстер. Сражайся как король.</span><a class="download-game" href="./index.html" download="Chess-Royale.html" id="downloadGame">Скачать HTML</a><button id="settings">Настройки</button></footer></main>
+<div class="matchmaking" id="matchmaking" hidden><section class="match-card" role="dialog" aria-modal="true" aria-labelledby="matchTitle"><div class="eyebrow" id="matchMode">КОРОЛЕВСКАЯ БИТВА</div><div class="match-orbit" aria-hidden="true"><span class="orbit-ring"></span><span class="orbit-ring second"></span><span class="match-crown">♚</span><span class="orbit-spark">✦</span></div><div class="match-live" role="status" aria-live="polite" aria-atomic="true"><h2 id="matchTitle">Поиск соперника</h2><p id="matchStatus">Подбираем тренировочный матч</p></div><div class="match-versus"><div class="match-player"><div class="match-avatar friendly">♔</div><strong>Твой отряд</strong><small>Нефритовая гвардия</small></div><span class="versus-mark">VS</span><div class="match-player"><div class="match-avatar rival" id="rivalAvatar">?</div><strong id="rivalName">Поиск…</strong><small>Соперник · ИИ</small></div></div><div class="match-countdown" id="matchCountdown" hidden aria-hidden="true">3</div><p class="match-info" id="matchInfo">Изумрудная цитадель · 3 минуты</p><button class="cancel-search" id="cancelSearch">Отменить поиск</button><p class="match-footnote">Тренировочный бой против ИИ</p></section></div>
+<div class="toast" id="toast" role="status"></div><div class="modal-backdrop" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="closeModal" aria-label="Закрыть">×</button><div id="modalContent"></div></section></div><script>'use strict';
+const $=id=>document.getElementById(id);
+const TYPES={
+ pawn:{name:'Пешки',role:'Отряд · 2 бойца',cost:2,hp:165,dmg:34,speed:.63,range:.8,rate:.95,kind:'unit',desc:'Два верных воина. Идеальное прикрытие для сильных фигур.'},
+ knight:{name:'Конь',role:'Боец · рывок',cost:3,hp:390,dmg:78,speed:.97,range:.95,rate:1.05,kind:'unit',desc:'Быстро сближается. Первый удар после рывка наносит двойной урон.'},
+ bishop:{name:'Слон',role:'Стрелок · дальний бой',cost:4,hp:230,dmg:64,speed:.49,range:3.1,rate:1.15,kind:'unit',desc:'Атакует магическими снарядами издалека. Нуждается в защите.'},
+ rook:{name:'Ладья',role:'Танк · защита',cost:5,hp:730,dmg:61,speed:.34,range:1.05,rate:1.25,kind:'unit',desc:'Медленная бронированная фигура с большим запасом здоровья.'},
+ queen:{name:'Ферзь',role:'Легенда · дальний бой',cost:6,hp:460,dmg:94,speed:.52,range:2.8,rate:1.1,kind:'unit',desc:'Сильнейший боец колоды. Мощные дальние атаки, высокая цена.'},
+ frost:{name:'Заморозка',role:'Магия · контроль',cost:3,kind:'spell',desc:'95 урона и заморозка врагов на 3 секунды в радиусе 2 клеток.'},
+ fire:{name:'Метеор',role:'Магия · урон',cost:4,kind:'spell',desc:'220 урона всем врагам в радиусе 1,8 клетки. Королям — 55.'},
+ heal:{name:'Исцеление',role:'Магия · поддержка',cost:3,kind:'spell',desc:'Восстанавливает союзникам 180 здоровья в радиусе 2 клеток. Королю — 45.'}
+};
+let saved={};try{saved=JSON.parse(localStorage.getItem('chessRoyale.v1')||'{}')}catch{}
+let profile={gold:1250,gems:80,trophies:320,games:0,wins:0,deployed:0,claimed:'',...saved};
+profile.peakTrophies = Math.max(profile.trophies, Number(profile.peakTrophies) || 0);
+profile.trophyRewards = Array.isArray(profile.trophyRewards) ? profile.trophyRewards.filter(Number.isFinite) : [];
+const trophyRoad = [
+  {at:100,gold:100}, {at:250,gems:20}, {at:500,gold:250},
+  {at:750,gems:40}, {at:1000,gold:500}, {at:1500,gems:75},
+  {at:2000,gold:1000}, {at:3000,gems:150}
+];
+let deck=Array.isArray(saved.deck)&&saved.deck.length===4&&saved.deck.every(x=>TYPES[x])&&saved.deck.some(x=>TYPES[x].kind==='unit')?saved.deck:['pawn','knight','rook','frost'];
+let mode='classic',chosen=-1,playing=false,paused=false,ended=false,timeLeft=180,elixir=6,enemyElixir=5,units=[],effects=[],particles=[],floatTexts=[],last=0,aiClock=0,chaosClock=0,uid=0,soundOn=false,audioCtx,hover=null,prevFocus=null,modalPause=false,deckEdit=false;
+const canvas=$('arena'),ctx=canvas.getContext('2d'),W=1000,H=760,projection={x:500,y:169,sx:49,sy:24};
+const P=(u,v)=>({x:projection.x+(u-v)*projection.sx,y:projection.y+(u+v)*projection.sy});
+const unproject=(x,y)=>{const a=(x-projection.x)/projection.sx,b=(y-projection.y)/projection.sy;return{u:(a+b)/2,v:(b-a)/2}};
+const dist=(a,b)=>Math.hypot(a.u-b.u,a.v-b.v);
+const SHAPES={pawn:'M40 9a11 11 0 1 1 0 22a11 11 0 1 1 0-22 M29 35h22l-5 8 5 25H29l5-25z M25 69h30v7H25z M20 78h40v8H20z',rook:'M19 12h11v10h7V12h10v10h7V12h11v23l-8 7 3 27H24l3-27-8-7z M23 69h38v7H23z M18 78h48v8H18z',knight:'M22 68l4-16 18-17-7-7-10 12-11-7 7-19 15-8 4-7 6 10c22 10 20 34 12 57H22z M22 69h40v7H22z M17 78h50v8H17z',bishop:'M40 2c-5 8-19 18-19 29 0 8 6 14 14 17l-6 21h23l-7-21c8-3 15-9 15-17C59 20 45 10 40 2z M25 69h31v7H25z M20 78h42v8H20z',queen:'M15 23l11 11 14-19 14 19 12-11-7 29H22z M29 54h25l-5 13 9 7H23l10-7z M23 75h35v5H23z M18 82h45v7H18z',king:'M37 2h9v10h10v8H46v10h-9V20H27v-8h10z M22 29h40l-7 21H29z M31 52h22l-4 17 10 7H24l11-7z M23 77h37v5H23z M18 84h47v7H18z'};
+const compactMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const comboRecipes = {
+  knight: { spell: 'frost', name: 'Ледяной наскок', bonus: 'Заморозка на 5 секунд' },
+  bishop: { spell: 'fire', name: 'Звездопад', bonus: 'Радиус метеора увеличен до 2,7 клетки' },
+  rook: { spell: 'heal', name: 'Живой бастион', bonus: 'Исцеление в два раза сильнее' }
+};
+let readyCombo = null;
+function prepareCombo(card) {
+  const recipe = comboRecipes[card];
+  readyCombo = recipe && deck.includes(recipe.spell) ? { ...recipe, expires: timeLeft - 8 } : null;
+  showComboHint();
+}
+function showComboHint() {
+  if (readyCombo && timeLeft <= readyCombo.expires) readyCombo = null;
+  const hint = readyCombo
+    ? 'Комбо · ' + TYPES[readyCombo.spell].name + ' · ' + Math.ceil(timeLeft - readyCombo.expires) + ' с'
+    : 'Выбери карту, затем клетку';
+  if ($('handHint').textContent !== hint) $('handHint').textContent = hint;
+}
+function cartoonPiece(type, side) {
+  const ink = '#192a42';
+  const coat = side ? '#fc7852' : '#37d7b0';
+  const shade = side ? '#b94738' : '#138d8e';
+  const light = side ? '#ffce78' : '#a0ffe1';
+  const gold = '#ffd267';
+  const skin = type === 'knight' ? light : '#ffd19e';
+  const hats = {
+    pawn: '<path d="M18 38Q18 16 40 16Q62 16 63 38Z" fill="'+coat+'"/><circle cx="40" cy="13" r="8" fill="'+gold+'"/>',
+    rook: '<path d="M16 11h10v10h8V10h12v11h8V11h11l-2 26-7 5H23l-6-6z" fill="'+coat+'"/><path d="M21 33h39" fill="none" stroke="'+light+'"/>',
+    bishop: '<path d="M17 37Q20 19 40 3Q60 18 64 37l-8 5H24Z" fill="'+coat+'"/><path d="M43 13l-8 15" stroke="'+gold+'"/>',
+    queen: '<path d="M15 17l14 9 11-20 11 20 14-9-6 22H21z" fill="'+gold+'"/><path d="M36 28l4-6 5 6-5 6z" fill="'+coat+'"/>',
+    king: '<path d="M14 22l14 4 12-13 13 13 13-4-6 18H20z" fill="'+gold+'"/><path d="M40 4v15m-6-10h12" stroke="'+gold+'" stroke-width="6"/>',
+    knight: '<path d="M19 38l4-18 5-15 10 13 13-2 4-12 9 14-2 24-10-8-18-2z" fill="'+coat+'"/><path d="M52 18l11 11-11-3 9 12-12-5" fill="'+gold+'"/>'
+  };
+  const face = type === 'knight'
+    ? '<path d="M21 30q12-15 34-3l4 15-13 10-21 2-13-8z" fill="'+skin+'"/><circle cx="22" cy="43" r="2" fill="'+ink+'"/><ellipse cx="36" cy="33" rx="4" ry="5" fill="'+ink+'"/><circle cx="35" cy="31" r="1.3" stroke="none" fill="white"/>'
+    : '<rect x="19" y="27" width="43" height="29" rx="13" fill="'+skin+'"/>'+hats[type]+'<g fill="'+ink+'" stroke="none"><ellipse cx="31" cy="43" rx="3.1" ry="4"/><ellipse cx="49" cy="43" rx="3.1" ry="4"/></g><path d="M36 50q4 3 8-1" fill="none" stroke-width="2"/>';
+  const beard = type === 'king' ? '<path d="M27 48q8 2 13-3 5 5 14 3-2 10-14 8-12 2-13-8z" fill="#a45b38"/>' : '';
+  return '<g stroke="'+ink+'" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M26 51q14-9 29 0l6 22-8 6H25l-6-6z" fill="'+coat+'"/><path d="M26 57l15 9 13-12-1 18H27z" fill="'+shade+'" stroke="none"/><rect x="20" y="73" width="42" height="8" rx="4" fill="'+light+'"/><rect x="15" y="80" width="52" height="8" rx="4" fill="'+shade+'"/><circle cx="40" cy="62" r="4" fill="'+gold+'"/>'+(type==='knight'?hats.knight:'')+face+beard+'</g>';
+}
+function drawKingdom(t) {
+  const sky = ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#75bed6');sky.addColorStop(.48,'#b6e7c9');sky.addColorStop(1,'#60a7a4');
+  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  const orb=(x,y,r,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()};
+  orb(811,103,62,'#ffdf9e');orb(807,99,51,'#fff0bc');
+  for(let i=0;i<8;i++){
+    const x=((i*157+(compactMotion?0:t*2))%(W+180))-80, y=62+(i%3)*88;
+    for(let j=0;j<4;j++)orb(x+j*19,y-Math.sin(j)*7,19+j%2*6,'#e8f6df');
+  }
+  for(let i=0;i<8;i++){
+    const x=i*178-100,y=132+(i%3)*36;
+    poly([{x:x-155,y:398},{x,y},{x:x+164,y:398}],'#7fb6ac');
+    poly([{x:x-46,y:y+78},{x,y},{x:x+52,y:y+83},{x:x+12,y:y+56},{x:x-9,y:y+67},{x:x-21,y:y+51}],'#d4ead1');
+  }
+  for(const [x,y] of [[60,400],[925,385]]){
+    ctx.fillStyle='#708e9e';ctx.fillRect(x-23,y-75,46,92);
+    poly([{x:x-31,y:y-75},{x,y:y-128},{x:x+31,y:y-75}],'#725394','#4f6776');
+    ctx.fillStyle='#375773';ctx.fillRect(x-4,y-58,9,19);
+    ctx.fillStyle='#4e646d';ctx.fillRect(x-1,y-153,3,29);
+    poly([{x:x+2,y:y-153},{x:x+26,y:y-148+Math.sin(t*3)*2},{x:x+2,y:y-138}],'#ffb15c');
+  }
+}
+
+function svg(type,team=0){const mint=team===0;const a=mint?'#e0f0bd':'#e4caa1',b=mint?'#78b58c':'#a17b57',c=mint?'#2f6959':'#564735';let art='';if(SHAPES[type]){art=cartoonPiece(type,team)}else if(type==='frost')art='<g stroke="#d8f7ff" stroke-width="3" stroke-linecap="round"><path d="M40 13v60M14 28l52 30M14 58l52-30M30 20l10 10 10-10M30 66l10-10 10 10M18 40l14-3-3-13M51 61l-3-14 14-4M18 48l13 3-3 13M51 25l-3 14 14 3"/></g><circle cx="40" cy="43" r="7" fill="#adf0ff"/><path d="M27 80h26" stroke="#90a7c5" stroke-width="2"/>';else if(type==='fire')art='<path d="M48 8c-8 17 15 21 14 43S42 79 28 68C8 53 31 35 31 24c13 10 1 24 10 24 12-9-5-24 7-40z" fill="#ecc18a" stroke="#ffe1a9"/><path d="M42 43c-15 15-13 23-4 25s18-8 4-25z" fill="#fff3b1"/>';else art='<circle cx="40" cy="44" r="26" fill="#80d4a033" stroke="#b6f0bd" stroke-width="2"/><path d="M34 26h12v12h12v12H46v12H34V50H22V38h12z" fill="url(#g)" stroke="#daffce" stroke-width="1.5"/>';
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82 94"><defs><linearGradient id="g" x1="0" x2="1" y2=".6"><stop stop-color="${a}"/><stop offset=".4" stop-color="${b}"/><stop offset=".68" stop-color="${c}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${art}</svg>`}
+const sprites={};for(const t of [...Object.keys(TYPES),'king'])for(let side=0;side<2;side++){let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(t,side));sprites[t+side]=img}
+function persist(){try{localStorage.setItem('chessRoyale.v1',JSON.stringify({...profile,deck}))}catch{}}
+function uiProfile(){ $('gold').textContent=profile.gold.toLocaleString('ru-RU');$('gems').textContent=profile.gems;$('trophies').textContent=profile.trophies;$('trophyProgress').style.width=Math.min(100,profile.trophies/5)+'%';$('missionCount').textContent=Math.min(profile.games,3)+' / 3';$('missionProgress').style.width=Math.min(100,profile.games/3*100)+'%';const claimed=profile.claimed===new Date().toISOString().slice(0,10);$('claim').disabled=claimed;$('claim').innerHTML=claimed?'Награда получена · до завтра':'Забрать награду <span>+150 ✦</span>'}
+function renderDeck(){ $('miniDeck').innerHTML=deck.map(t=>`<div class="mini">${svg(t)}<span>${TYPES[t].cost}</span></div>`).join('');$('average').textContent=(deck.reduce((sum,t)=>sum+TYPES[t].cost,0)/4).toFixed(1);$('hand').innerHTML=deck.map((t,i)=>`<button class="card ${TYPES[t].kind==='spell'?'spell':''}" data-card="${i}" aria-label="${TYPES[t].name}, ${TYPES[t].cost} эликсира" aria-pressed="false"><span class="cost">${TYPES[t].cost}</span><kbd>${i+1}</kbd>${svg(t)}<strong>${TYPES[t].name}</strong><small>${TYPES[t].role}</small></button>`).join('');document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>choose(+b.dataset.card));updateHand()}
+function updateHand(){document.querySelectorAll('[data-card]').forEach((b,i)=>{b.classList.toggle('combo-ready',Boolean(playing&&readyCombo&&readyCombo.spell===deck[i]));b.classList.toggle('chosen',i===chosen);b.classList.toggle('locked',playing&&elixir<TYPES[deck[i]].cost);b.setAttribute('aria-pressed',i===chosen?'true':'false')});$('elixirNum').textContent=Math.floor(elixir);$('elixirTrack').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<Math.floor(elixir)?'filled':''}"></i>`).join('')}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('visible');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('visible'),3000)}
+function beep(freq=440,len=.08){if(!soundOn)return;try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*.6,audioCtx.currentTime+len);g.gain.setValueAtTime(.055,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+len);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+len)}catch{}}
+function addUnit(type,side,u,v){let t=type==='king'?{hp:1600,dmg:51,speed:0,range:3.25,rate:1.2}:TYPES[type];let unit={id:++uid,type,side,u,v,hp:t.hp,maxHp:t.hp,dmg:t.dmg,speed:t.speed,range:t.range,rate:t.rate,cool:.3+Math.random()*.3,freeze:0,flash:0,age:0,charge:type==='knight'};units.push(unit);return unit}
+function setup(demo=true){readyCombo=null;showComboHint();units=[];effects=[];particles=[];floatTexts=[];addUnit('king',1,.65,.65);addUnit('king',0,7.35,7.35);if(demo){addUnit('rook',1,.65,3.1);addUnit('rook',1,3.1,.65);addUnit('knight',1,3.5,2.1);addUnit('pawn',1,2.1,3.8);addUnit('bishop',0,5.3,6.5);addUnit('knight',0,6.5,4.65);addUnit('pawn',0,4.2,5.1);addUnit('rook',0,7.15,4.8)}else{addUnit('pawn',0,5.2,6.3);addUnit('pawn',0,6.3,5.2);addUnit('pawn',1,1.7,2.8);addUnit('pawn',1,2.8,1.7)}updateLife()}
+function updateLife(){const e=units.find(u=>u.type==='king'&&u.side===1),p=units.find(u=>u.type==='king'&&u.side===0);$('enemyLife').textContent='♥ '+Math.ceil(Math.max(0,e?.hp||0)).toLocaleString('ru-RU');$('playerLife').textContent=Math.ceil(Math.max(0,p?.hp||0)).toLocaleString('ru-RU')+' ♥'}
+function choose(i){if(ended)return toast('Нажми «Новый бой», чтобы сыграть снова');if(paused)return toast('Продолжи бой перед выбором карты');chosen=chosen===i?-1:i;updateHand();if(chosen>=0){$('battleStatus').textContent=TYPES[deck[i]].kind==='spell'?'Выбери цель заклинания на арене':'Нажми на клетку своей половины';if(!playing)toast('Начни бой, чтобы выставить фигуру')}beep(550,.04)}
+function startBattle(){playing=true;paused=false;ended=false;timeLeft=mode==='blitz'?90:180;elixir=6;enemyElixir=5;aiClock=0;chaosClock=0;chosen=-1;setup(false);$('stageTag').textContent=mode==='blitz'?'БЛИЦ · ВОССТАНОВЛЕНИЕ ЭЛИКСИРА ×2':mode==='chaos'?'ХАОС · МАГИЧЕСКИЙ БОНУС КАЖДЫЕ 15 СЕКУНД':'БОЙ НАЧАЛСЯ · ЗАЩИТИ СВОЕГО КОРОЛЯ';$('battleStatus').textContent='Выбери карту, затем клетку';$('start').innerHTML='Ⅱ <span>Пауза</span><small>Пробел</small>';document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=true);updateHand();beep(720,.2)}
+function togglePause(){if(!playing)return toast('Сначала начни бой');paused=!paused;$('stageTag').textContent=paused?'БОЙ НА ПАУЗЕ':'БОЙ ПРОДОЛЖАЕТСЯ';$('start').innerHTML=paused?'▶ <span>Продолжить бой</span><small>Пробел</small>':'Ⅱ <span>Пауза</span><small>Пробел</small>';if(paused)toast('Пауза. Можно обдумать следующий ход.')}
+function burst(u,v,color,n=20){const p=P(u,v);for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,s=30+Math.random()*100;particles.push({x:p.x,y:p.y-20,vx:Math.cos(a)*s,vy:Math.sin(a)*s-30,life:.4+Math.random()*.6,max:1,color,size:1+Math.random()*4})}}
+function damage(target,n){target.hp-=n;target.flash=.15;if(Math.random()<.25)floatTexts.push({...P(target.u,target.v),text:'−'+Math.round(n),life:.85,color:target.side?'#eec3a2':'#e6d1b8'});if(target.hp<=0){burst(target.u,target.v,target.side?'#c9a36b':'#a9e59b',25);beep(180,.05)}}
+function spell(type,side,u,v,enhanced=false){const radius=type==='fire'?(enhanced?2.7:1.8):2;effects.push({kind:type,u,v,radius,life:.8,max:.8,color:type==='frost'?'#addef7':type==='fire'?'#edba78':'#b9eea4'});burst(u,v,type==='frost'?'#b8eaff':type==='fire'?'#ffc384':'#b3ee9e',35);for(const a of units){if(dist(a,{u,v})>radius)continue;if(type==='heal'&&a.side===side){a.hp=Math.min(a.maxHp,a.hp+(a.type==='king'?45:180)*(enhanced?2:1))}else if(type!=='heal'&&a.side!==side){damage(a,a.type==='king'?(type==='fire'?55:24):(type==='fire'?220:95));if(type==='frost')a.freeze=enhanced?5:3}}beep(type==='frost'?900:type==='fire'?140:620,.25);updateLife()}
+function deploy(u,v){if(!playing){toast('Нажми «Найти бой»');return}if(paused)return toast('Бой на паузе');if(chosen<0)return toast('Сначала выбери карту внизу');const t=deck[chosen],spec=TYPES[t];if(elixir<spec.cost)return toast('Недостаточно эликсира. Он восстанавливается сам.');if(u<0||v<0||u>=8||v>=8)return;if(spec.kind==='unit'&&u+v<8)return toast('Фигуры можно выставлять только на своей половине');elixir-=spec.cost;if(spec.kind==='spell'){
+  const combo = readyCombo && readyCombo.spell === t && timeLeft > readyCombo.expires ? readyCombo : null;
+  spell(t,0,u,v,Boolean(combo));
+  if(combo){
+    toast(combo.name+'! '+combo.bonus);
+    floatTexts.push({...P(u,v),text:combo.name.toUpperCase()+'!',life:1.4,color:'#ffdb58'});
+    burst(u,v,'#fff09a',32);
+  }
+}else{addUnit(t,0,u,v);if(t==='pawn')addUnit(t,0,Math.min(7.8,u+.45),Math.max(.2,v-.45));burst(u,v,'#bbf693',14);beep(480,.09);profile.deployed++;persist()}prepareCombo(t);chosen=-1;$('battleStatus').textContent='Отличный ход. Копи эликсир для комбо.';updateHand()}
+function tick(dt){timeLeft-=dt;showComboHint();elixir=Math.min(10,elixir+dt*(mode==='blitz'?.92:.48));enemyElixir=Math.min(10,enemyElixir+dt*(mode==='blitz'?.78:.43));aiClock+=dt;chaosClock+=dt;
+if(aiClock>2.4&&enemyElixir>=2){aiClock=0;const pool=['pawn','pawn','knight','bishop','rook','queen'];let type=pool[Math.floor(Math.random()*pool.length)];if(TYPES[type].cost<=enemyElixir){enemyElixir-=TYPES[type].cost;const lane=Math.random()>.5;const u=lane?.8+Math.random()*1.4:2.3+Math.random(),v=lane?2.3+Math.random():.8+Math.random()*1.4;addUnit(type,1,u,v);if(type==='pawn')addUnit(type,1,u+.4,v+.1);burst(u,v,'#c9a36b',10)}}
+if(mode==='chaos'&&chaosClock>=15){chaosClock=0;const bonus=Math.floor(Math.random()*3);if(bonus===0){elixir=Math.min(10,elixir+4);enemyElixir=Math.min(10,enemyElixir+3);toast('Магический прилив! +4 эликсира');effects.push({kind:'heal',u:4,v:4,radius:5,life:1,max:1,color:'#c4f58c'})}else if(bonus===1){for(const u of units)u.hp=Math.min(u.maxHp,u.hp+100);toast('Благословение арены: все фигуры восстановили 100 здоровья');effects.push({kind:'heal',u:4,v:4,radius:5,life:1,max:1,color:'#a4eec0'})}else{spell('frost',0,2.8,2.8);spell('frost',1,5.2,5.2);toast('Ледяной шторм! Передовые отряды заморожены')}}
+const alive=units.filter(x=>x.hp>0);for(const a of alive){if(a.hp<=0)continue;a.age+=dt;a.flash=Math.max(0,a.flash-dt);a.freeze=Math.max(0,a.freeze-dt);if(a.freeze>0)continue;a.cool-=dt;let target=null,near=Infinity;for(const b of alive){if(b.side===a.side||b.hp<=0)continue;const d=dist(a,b);const score=d+(b.type==='king'?.3:0);if(score<near){near=score;target=b}}if(!target)continue;const d=dist(a,target);if(d<=a.range){if(a.cool<=0){a.cool=a.rate;a.strikeAt=a.age;a.strikeDirection=Math.sign((target.u-target.v)-(a.u-a.v))||1;const amount=a.dmg*(a.charge?2:1);a.charge=false;damage(target,amount);const from=P(a.u,a.v),to=P(target.u,target.v);effects.push({kind:'shot',from:{x:from.x,y:from.y-44},to:{x:to.x,y:to.y-35},life:.25,max:.25,color:a.side?'#e9c794':'#b8eea3'});if(a.side===0&&Math.random()<.35)beep(250+Math.random()*200,.03)}}else if(a.speed){a.u+=(target.u-a.u)/d*a.speed*dt;a.v+=(target.v-a.v)/d*a.speed*dt;for(const b of alive){if(a.id===b.id||a.side!==b.side||b.type==='king')continue;const dd=dist(a,b);if(dd<.48&&dd>.005){a.u+=(a.u-b.u)/dd*.25*dt;a.v+=(a.v-b.v)/dd*.25*dt}}a.u=Math.max(.15,Math.min(7.85,a.u));a.v=Math.max(.15,Math.min(7.85,a.v))}}
+const pk=units.find(x=>x.type==='king'&&x.side===0),ek=units.find(x=>x.type==='king'&&x.side===1);if(pk.hp<=0||ek.hp<=0||timeLeft<=0){finish(ek.hp<=0&&pk.hp<=0?'draw':ek.hp<=0?'win':pk.hp<=0?'loss':pk.hp>ek.hp?'win':pk.hp<ek.hp?'loss':'draw');return}units=units.filter(x=>x.hp>0);$('timer').textContent=formatTime(timeLeft);$('timer').style.color=timeLeft<30?'#e6ad91':'';updateLife();updateHand()}
+function formatTime(s){const seconds=Math.ceil(Math.max(0,s));return Math.floor(seconds/60).toString().padStart(2,'0')+':'+(seconds%60).toString().padStart(2,'0')}
+function finish(outcome){if(!playing)return;playing=false;paused=false;ended=true;chosen=-1;profile.games++;const won=outcome==='win';if(won)profile.wins++;let reward=won?100:outcome==='draw'?50:25;profile.gold+=reward;if(won)profile.trophies+=30;else if(outcome==='loss')profile.trophies=Math.max(0,profile.trophies-10);profile.peakTrophies=Math.max(profile.peakTrophies,profile.trophies);let mission=profile.games===3;if(mission)profile.gems+=30;persist();uiProfile();updateLife();$('timer').textContent=formatTime(timeLeft);$('stageTag').textContent=won?'КОРОНА ТВОЯ':outcome==='draw'?'ДОСТОЙНАЯ НИЧЬЯ':'НОВАЯ БИТВА — НОВЫЙ ШАНС';$('battleStatus').textContent=won?'Победа! Отличная стратегия.':'Поменяй колоду и попробуй снова';$('start').innerHTML='⚔ <span>Новый бой</span><small>Попробуй другую тактику</small>';document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=false);const title=won?'Корона твоя!':outcome==='draw'?'Достойная ничья':'Битва окончена';showModal(`<div class="result"><div class="result-icon">${won?'♛':outcome==='draw'?'♜':'♚'}</div><div class="eyebrow">${won?'ПОБЕДА':'РЕЗУЛЬТАТ БОЯ'}</div><h2 id="modalTitle">${title}</h2><p>${won?'Твой отряд оказался сильнее. Королевство запомнит этот бой.':outcome==='draw'?'Короли сохранили одинаковое здоровье. Попробуй новую комбинацию.':'Чёрный рыцарь победил. Защищай стрелков и используй заморозку, когда враги собираются вместе.'}</p><div class="stats-row"><div><b>+${reward}</b><span>Золото</span></div><div><b>${won?'+30':outcome==='loss'?'−10':'0'}</b><span>Кубки</span></div><div><b>${profile.wins}</b><span>Всего побед</span></div></div>${mission?'<p>Задание выполнено! Получено 30 кристаллов ◆</p>':''}<button class="primary" id="again">Ещё один бой</button><button class="secondary" id="returnLobby">В лобби</button></div>`,false);$('again').onclick=()=>{closeModal();beginMatchmaking()};$('returnLobby').onclick=returnToLobby;markMatchFinished();beep(won?880:220,.35)}
+function poly(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
+function drawBoard(t){ctx.clearRect(0,0,W,H);drawKingdom(t);let g=ctx.createRadialGradient(500,420,30,500,420,490);g.addColorStop(0,'#4d725133');g.addColorStop(.65,'#2e564219');g.addColorStop(1,'#10212100');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ctx.save();ctx.translate(500,578);ctx.scale(1,.3);const shadow=ctx.createRadialGradient(0,0,10,0,0,450);shadow.addColorStop(0,'#0009');shadow.addColorStop(1,'#0000');ctx.fillStyle=shadow;ctx.fillRect(-470,-450,940,900);ctx.restore();
+// A floating stone slab, lit along the two visible edges.
+const a=P(-.27,-.27),b=P(8.27,-.27),c=P(8.27,8.27),d=P(-.27,8.27);poly([d,c,{x:c.x,y:c.y+40},{x:d.x,y:d.y+40}],'#1a2b28','#3a4d3a');poly([b,c,{x:c.x,y:c.y+40},{x:b.x,y:b.y+40}],'#172824','#354b39');poly([a,b,c,d],'#6c7755','#b8c18a88');poly([P(-.12,-.12),P(8.12,-.12),P(8.12,8.12),P(-.12,8.12)],'#283e31','#c8cb9699');
+for(let v=0;v<8;v++)for(let u=0;u<8;u++){const tl=P(u,v),tr=P(u+1,v),br=P(u+1,v+1),bl=P(u,v+1);const shade=(u+v)%2===0;let grd=ctx.createLinearGradient(tl.x,tl.y,br.x,br.y);grd.addColorStop(0,shade?'#e3db9c':'#69b583');grd.addColorStop(1,shade?'#c2bc81':'#4c967d');poly([tl,tr,br,bl],grd,'#142b2844');poly([tl,tr,{x:tr.x,y:tr.y+2},{x:tl.x,y:tl.y+2}],shade?'#e8e7ac22':'#92c18515');if(playing&&chosen>=0&&TYPES[deck[chosen]].kind==='unit'&&u+v>=7){poly([tl,tr,br,bl],'#abf18a0b','#b9ee8d19')}}
+// The river of runes marks the deployment boundary.
+ctx.save();ctx.beginPath();let l=P(0,8),r=P(8,0);ctx.moveTo(l.x,l.y);ctx.lineTo(r.x,r.y);ctx.strokeStyle='#d0d9a42f';ctx.lineWidth=2;ctx.setLineDash([7,10]);ctx.stroke();ctx.restore();
+if(hover&&playing&&chosen>=0&&!paused&&hover.u>=0&&hover.v>=0&&hover.u<8&&hover.v<8){const u=Math.floor(hover.u),v=Math.floor(hover.v),spec=TYPES[deck[chosen]],ok=spec.kind==='spell'||hover.u+hover.v>=8;poly([P(u,v),P(u+1,v),P(u+1,v+1),P(u,v+1)],ok?'#b7f68b55':'#d7786844',ok?'#d5f7ad':'#e2a28d');if(spec.kind==='spell'){const q=P(hover.u,hover.v);ctx.save();ctx.translate(q.x,q.y);ctx.scale(1,.49);ctx.beginPath();ctx.arc(0,0,95,0,Math.PI*2);ctx.strokeStyle='#c4d8f5';ctx.lineWidth=3;ctx.stroke();ctx.restore()}}
+// Incised border details and luminous corner crystals.
+ctx.save();ctx.font='13px Manrope';ctx.textAlign='center';ctx.fillStyle='#a5b78977';for(let i=0;i<8;i++){let q=P(i+.5,8.2);ctx.fillText(String.fromCharCode(65+i),q.x,q.y+7)}ctx.restore();
+for(const [u,v] of [[-.34,-.34],[8.34,-.34],[-.34,8.34],[8.34,8.34]]){let q=P(u,v);ctx.save();ctx.shadowColor='#b8ed9a';ctx.shadowBlur=17;poly([{x:q.x,y:q.y-10},{x:q.x+6,y:q.y},{x:q.x,y:q.y+10},{x:q.x-6,y:q.y}],'#a0c77f','#d3dc9c');ctx.restore()}
+const sorted=[...units].sort((a,b)=>(a.u+a.v)-(b.u+b.v));for(const unit of sorted)drawUnit(unit,t);
+// Magic circles, spell impacts, and attack tracers.
+for(const e of effects){const progress=1-e.life/e.max;ctx.save();if(e.kind==='shot'){ctx.globalAlpha=e.life/e.max;ctx.strokeStyle=e.color;ctx.lineWidth=3;ctx.shadowColor=e.color;ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(e.from.x,e.from.y);ctx.lineTo(e.to.x,e.to.y);ctx.stroke();ctx.beginPath();ctx.arc(e.to.x,e.to.y,5,0,7);ctx.fillStyle=e.color;ctx.fill()}else{const p=P(e.u,e.v);ctx.translate(p.x,p.y);ctx.scale(1,.5);ctx.globalAlpha=e.life/e.max;ctx.strokeStyle=e.color;ctx.lineWidth=4;ctx.shadowColor=e.color;ctx.shadowBlur=20;ctx.beginPath();ctx.arc(0,0,30+progress*e.radius*65,0,Math.PI*2);ctx.stroke();ctx.fillStyle=e.color+'22';ctx.fill()}ctx.restore()}
+for(const p of particles){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=5;ctx.fillRect(p.x,p.y,p.size,p.size)}ctx.shadowBlur=0;ctx.globalAlpha=1;
+for(const f of floatTexts){ctx.save();ctx.globalAlpha=f.life;ctx.fillStyle=f.color;ctx.textAlign='center';ctx.font='bold 20px Manrope';ctx.fillText(f.text,f.x,f.y-70-(1-f.life)*35);ctx.restore()}
+// Suspended dust gives the arena depth without hiding the board.
+for(let i=0;i<26;i++){let x=(Math.sin(i*58.12)*.5+.5)*W,y=(i*97+t*9)%H;ctx.globalAlpha=(Math.sin(t+i)+1)*.12;ctx.fillStyle='#d7e5ad';ctx.fillRect(x,y,i%3?1.7:2.5,i%3?1.7:2.5)}ctx.globalAlpha=1;
+if(paused){ctx.fillStyle='#08171e77';ctx.fillRect(0,0,W,H);ctx.fillStyle='#dbefc1';ctx.font='500 37px Unbounded';ctx.textAlign='center';ctx.fillText('ПАУЗА',500,390);ctx.font='19px Manrope';ctx.fillStyle='#a9bea6';ctx.fillText('Нажми «Продолжить бой»',500,428)}
+}
+function drawUnit(a,t){const p=P(a.u,a.v),king=a.type==='king',size=king?107:a.type==='pawn'?70:a.type==='rook'?92:89;const bob=playing&&!paused&&a.speed&&a.freeze<=0?Math.sin(t*8+a.id)*1.7:Math.sin(t*1.8+a.id)*1.1;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle='#04160f66';ctx.beginPath();ctx.ellipse(0,1,king?32:24,king?12:9,0,0,7);ctx.fill();if(king){ctx.strokeStyle=a.side?'#bb8e5944':'#bde88855';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,41,18,0,0,7);ctx.stroke();ctx.fillStyle=a.side?'#a77e4622':'#b3e88916';ctx.fill()}if(a.age<.5&&playing){ctx.globalAlpha=Math.min(1,a.age*3);ctx.translate(0,-(1-Math.min(1,a.age*3))*20)}if(a.freeze>0){ctx.shadowColor='#b7eaff';ctx.shadowBlur=20;ctx.fillStyle='#a4dfff33';ctx.beginPath();ctx.ellipse(0,-25,25,37,0,0,7);ctx.fill()}else{ctx.shadowColor=a.side?'#d0a45b33':'#b0ec9644';ctx.shadowBlur=king?18:5}const img=sprites[a.type+a.side];if(img.complete&&img.naturalWidth){if(a.flash>0)ctx.filter='brightness(1.8)';ctx.save();
+if(!compactMotion){
+  const swing=Math.max(0,1-(a.age-(a.strikeAt??-1))/.23);
+  const bounce=playing?Math.max(0,1-a.age/.4):0;
+  ctx.translate((a.strikeDirection||0)*Math.sin(swing*Math.PI)*12,-Math.sin(bounce*Math.PI)*18);
+  ctx.rotate((a.strikeDirection||0)*swing*.17);
+  ctx.scale(1+bounce*.16,1-bounce*.16);
+}
+ctx.drawImage(img,-size*.44,-size+8+bob,size*.88,size);ctx.restore();ctx.filter='none'}ctx.shadowBlur=0;ctx.globalAlpha=1;if(playing||king){const w=king?56:37,y=-size-5+bob;ctx.fillStyle='#0a211dbb';ctx.fillRect(-w/2,y,w,4);ctx.fillStyle=a.side?'#c6a16d':'#b5e78e';ctx.fillRect(-w/2,y,w*Math.max(0,a.hp/a.maxHp),4)}ctx.restore()}
+function frame(now){const dt=Math.min((now-last)/1000||0,.06);last=now;if(typeof advanceMatchmaking==='function')advanceMatchmaking(dt);if(playing&&!paused)tick(dt);if(!paused){for(const e of effects)e.life-=dt;effects=effects.filter(x=>x.life>0);for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=60*dt}particles=particles.filter(x=>x.life>0);for(const f of floatTexts)f.life-=dt;floatTexts=floatTexts.filter(x=>x.life>0)}drawBoard(now/1000);requestAnimationFrame(frame)}
+function mousePoint(e){const r=canvas.getBoundingClientRect();if(document.body.classList.contains('battle-view')){const scale=Math.min(r.width/W,r.height/H);return unproject((e.clientX-r.left-(r.width-W*scale)/2)/scale,(e.clientY-r.top-(r.height-H*scale)/2)/scale)}return unproject((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H)}
+canvas.addEventListener('pointermove',e=>{hover=mousePoint(e)});canvas.addEventListener('pointerleave',()=>hover=null);canvas.addEventListener('click',e=>{const p=mousePoint(e);deploy(p.u,p.v)});
+canvas.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter'].includes(e.key)){e.preventDefault();hover??={u:6.5,v:5.5};if(e.key==='ArrowUp')hover.v=Math.max(.5,hover.v-1);if(e.key==='ArrowDown')hover.v=Math.min(7.5,hover.v+1);if(e.key==='ArrowLeft')hover.u=Math.max(.5,hover.u-1);if(e.key==='ArrowRight')hover.u=Math.min(7.5,hover.u+1);if(e.key==='Enter')deploy(hover.u,hover.v)}});
+$('start').onclick=()=>playing?togglePause():beginMatchmaking();$('pause').onclick=togglePause;
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('selected',x===b));timeLeft=mode==='blitz'?90:180;$('timer').textContent=formatTime(timeLeft);$('startMeta')&&($('startMeta').textContent=mode==='blitz'?'90 секунд · эликсир ×2':mode==='chaos'?'3 минуты · магические бонусы':'3 минуты · 1 на 1');if(ended){ended=false;setup();$('start').innerHTML='⚔ <span>Найти бой</span><small id="startMeta">'+(mode==='blitz'?'90 секунд · эликсир ×2':'3 минуты · 1 на 1')+'</small>'}beep(400,.04)});
+function showModal(html,shouldPause=true){prevFocus=document.activeElement;modalPause=shouldPause&&playing&&!paused;if(modalPause)togglePause();$('modalContent').innerHTML=html;$('modal').hidden=false;$('closeModal').focus()}
+function closeModal(){if(deckEdit&&!deck.some(x=>TYPES[x].kind==='unit'))return toast('Добавь в колоду хотя бы одну фигуру');$('modal').hidden=true;deckEdit=false;if(modalPause&&playing&&paused)togglePause();modalPause=false;prevFocus?.focus()}
+$('closeModal').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+function help(){showModal(`<div class="eyebrow">ТВОЯ ПЕРВАЯ КОРОНА</div><h2 id="modalTitle">Думай. Выставляй. Побеждай.</h2><p>Это бой в реальном времени с шахматными фигурами. Твои бойцы сами двигаются и атакуют. Уничтожь вражеского короля или сохрани больше здоровья до конца таймера.</p><div class="steps"><div class="step"><b>1</b><p>Нажми <strong>«Найти бой»</strong> и дождись отсчёта. Эликсир восстанавливается сам, максимум — 10.</p></div><div class="step"><b>2</b><p>Выбери карту и нажми на клетку <strong>своей, нижней половины</strong> арены. Пешки выходят парой.</p></div><div class="step"><b>3</b><p>Выставляй ладью впереди, а слона или ферзя — позади. Конь наносит двойной урон первым ударом.</p></div><div class="step"><b>4</b><p>Примени <strong>заморозку</strong> к группе врагов, чтобы остановить её на 3 секунды. Заклинания работают на всей арене.</p></div></div><p><strong>Комбо карт</strong><br>Сыграй две карты подряд за 8 секунд боя. Конь + Заморозка замораживают на 5 секунд. Слон + Метеор увеличивают радиус удара до 2,7 клетки. Ладья + Исцеление удваивают лечение. Обе карты должны быть в колоде.</p><p>Клавиши <strong>1–4</strong> — выбор карты, <strong>Пробел</strong> — пауза. На поле: стрелки — выбор клетки, Enter — размещение. В блице эликсир ×2. В хаосе каждые 15 секунд срабатывает бонус.</p><button class="primary" id="gotIt">Всё понятно</button>`);$('gotIt').onclick=closeModal}
+$('help').onclick=help;
+function collection(){if(playing)return toast('Колоду можно изменить после завершения боя');deckEdit=true;showModal(`<div class="eyebrow">СОБЕРИ СВОЮ СТРАТЕГИЮ</div><h2 id="modalTitle">Коллекция фигур</h2><p>Выбери 4 карты. Нажми на выбранную, чтобы убрать её, и добавь новую. Все 8 карт доступны с первого боя.</p><div class="collection-grid" id="collectionGrid"></div><button class="primary" id="saveDeck">Сохранить колоду</button>`,false);renderCollection();$('saveDeck').onclick=()=>{if(deck.length!==4)return toast('Выбери ровно 4 карты');if(!deck.some(t=>TYPES[t].kind==='unit'))return toast('Нужна хотя бы одна карта с фигурой');deckSaved=true;persist();renderDeck();closeModal();toast('Колода сохранена. Придумай своё победное комбо!')}}
+function renderCollection(){ $('collectionGrid').innerHTML=Object.entries(TYPES).map(([t,s])=>`<button class="collection-item ${deck.includes(t)?'equipped':''}" data-type="${t}" title="${s.desc}" aria-pressed="${deck.includes(t)}">${svg(t)}<strong>${s.name}</strong><small>◆ ${s.cost} эликсира · ${s.kind==='unit'?'фигура':'магия'}</small><i>${deck.includes(t)?'✓ В колоде':'＋ Добавить'}</i></button>`).join('');document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{const t=b.dataset.type;if(deck.includes(t)){deck=deck.filter(x=>x!==t)}else{if(deck.length>=4)return toast('Сначала убери одну карту из колоды');deck.push(t)}renderCollection()})}
+// Closing an unfinished edit restores the last valid deck.
+let editBackup=null,deckSaved=false;const openCollection=()=>{if(playing)return collection();editBackup=[...deck];deckSaved=false;collection()};const rawClose=closeModal;closeModal=function(){if(deckEdit&&!deckSaved&&editBackup){deck=[...editBackup];renderDeck()}rawClose()};$('closeModal').onclick=()=>closeModal();$('editDeck').onclick=openCollection;
+document.querySelector('[data-nav=collection]').onclick=openCollection;
+function progress(){
+  const next = trophyRoad.find(reward => profile.peakTrophies < reward.at);
+  const rows = trophyRoad.map(reward => {
+    const claimed = profile.trophyRewards.includes(reward.at);
+    const unlocked = profile.peakTrophies >= reward.at;
+    const prize = reward.gold ? reward.gold + ' ✦' : reward.gems + ' ◆';
+    const status = claimed ? 'Получено' : unlocked ? 'Забрать' : 'Закрыто';
+    return `<div class="road-reward ${unlocked ? 'unlocked' : ''}"><span class="road-trophy">🏆 <b>${reward.at}</b></span><strong>${prize}</strong><button data-reward="${reward.at}" ${claimed || !unlocked ? 'disabled' : ''}>${status}</button></div>`;
+  }).join('');
+  showModal(`<div class="eyebrow">ТВОИ ПОБЕДЫ</div><h2 id="modalTitle">Дорога кубков</h2><div class="stats-row"><div><b>${profile.trophies}</b><span>Кубков сейчас</span></div><div><b>${profile.peakTrophies}</b><span>Лучший результат</span></div><div><b>${profile.wins}</b><span>Победы</span></div></div><p>${next ? 'Следующая награда на ' + next.at + ' кубках.' : 'Все награды открыты!' } Награды доступны по лучшему результату и выдаются один раз.</p><div class="trophy-road">${rows}</div><p>За победу +30 кубков, за поражение −10, за ничью кубки сохраняются. Прогресс хранится в этом браузере.</p>`);
+  document.querySelectorAll('[data-reward]').forEach(button => button.onclick=()=>claimTrophyReward(Number(button.dataset.reward)));
+}
+function claimTrophyReward(at){
+  const reward = trophyRoad.find(item => item.at === at);
+  if (!reward || profile.peakTrophies < at || profile.trophyRewards.includes(at)) return;
+  profile.trophyRewards.push(at);
+  profile.gold += reward.gold || 0;
+  profile.gems += reward.gems || 0;
+  persist();uiProfile();
+  $('modal').hidden=true;
+  progress();
+  toast('Награда получена: ' + (reward.gold ? reward.gold + ' золота' : reward.gems + ' кристаллов'));
+}
+
+document.querySelector('[data-nav=progress]').onclick=progress;$('profile').onclick=progress;document.querySelector('[data-nav=arena]').onclick=()=>{$('arena').focus()};
+$('claim').onclick=()=>{const today=new Date().toISOString().slice(0,10);if(profile.claimed===today)return;profile.claimed=today;profile.gold+=150;persist();uiProfile();toast('Сокровища открыты! +150 золота ✦');beep(800,.2)};
+function toggleSound(){soundOn=!soundOn;$('sound').innerHTML=soundOn?'♫':'♫<span class="mute-line"></span>';$('sound').setAttribute('aria-label',soundOn?'Выключить звук':'Включить звук');$('sound').title=soundOn?'Выключить звук':'Включить звук';if(soundOn)beep(600,.1)}$('sound').onclick=toggleSound;
+$('settings').onclick=()=>{showModal(`<div class="eyebrow">ПОДСТРОЙ АРЕНУ ПОД СЕБЯ</div><h2 id="modalTitle">Настройки</h2><div class="settings-row"><span>Звуковые эффекты</span><button id="soundSetting">${soundOn?'Включены':'Выключены'}</button></div><p>Прогресс хранится локально в этом браузере. Бои проходят против ИИ. Для игры не требуется регистрация.</p><button class="primary" id="rulesSetting">Правила игры</button>`);$('soundSetting').onclick=()=>{toggleSound();$('soundSetting').textContent=soundOn?'Включены':'Выключены'};$('rulesSetting').onclick=()=>{closeModal();help()}};
+document.addEventListener('keydown',e=>{if(typeof isMatchmaking==='function'&&isMatchmaking())return;if(!$('modal').hidden){if(e.key==='Escape')closeModal();if(e.key==='Tab'){const f=Array.from($('modal').querySelectorAll('button,[tabindex]')).filter(x=>!x.disabled);if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}return}if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();if(playing)togglePause()}if('1234'.includes(e.key)&&e.key.length===1)choose(+e.key-1);if(e.key==='Escape'){chosen=-1;updateHand()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused)togglePause()});
+uiProfile();renderDeck();setup();requestAnimationFrame(frame);
+</script><script>'use strict';
+const MODE_LABELS={classic:'Королевская битва',blitz:'Блиц',chaos:'Магический хаос'};
+const match={phase:'idle',elapsed:0,seconds:-1,ownsFullscreen:false,view:false};
+function isMatchmaking(){return ['searching','found','countdown'].includes(match.phase)}
+const lobbyElements=()=>document.querySelectorAll('.topbar,.page-heading,.left-column,.right-column,footer');
+function enterBattleView(){
+  match.view=true;
+  document.body.classList.add('battle-view');
+  document.body.classList.remove('match-finished');
+  lobbyElements().forEach(node=>node.inert=true);
+}
+function updateFullscreenButton(){
+  const active=!!document.fullscreenElement;
+  $('fullscreen').textContent=active?'⊡':'⛶';
+  $('fullscreen').setAttribute('aria-label',active?'Выйти из полного экрана':'На весь экран');
+  $('fullscreen').title=active?'Выйти из полного экрана':'На весь экран';
+}
+function requestGameFullscreen(){
+  if(document.fullscreenElement||!document.documentElement.requestFullscreen)return;
+  // Invoke during the button click so browsers can use the user's activation.
+  try{
+    Promise.resolve(document.documentElement.requestFullscreen()).then(()=>{
+      match.ownsFullscreen=true;
+      if(!match.view)exitGameFullscreen();
+      updateFullscreenButton();
+    }).catch(()=>updateFullscreenButton());
+  }catch{updateFullscreenButton()}
+}
+function exitGameFullscreen(){
+  if(match.ownsFullscreen&&document.fullscreenElement&&document.exitFullscreen){
+    try{Promise.resolve(document.exitFullscreen()).catch(()=>{})}catch{}
+  }
+  match.ownsFullscreen=false;
+}
+function beginMatchmaking(){
+  if(playing||['searching','found','countdown'].includes(match.phase))return;
+  if(!$('modal').hidden)closeModal();
+  enterBattleView();
+  requestGameFullscreen();
+  match.phase='searching';match.elapsed=0;match.seconds=-1;
+  chosen=-1;ended=false;hover=null;
+  $('matchmaking').hidden=false;
+  $('matchmaking').classList.remove('opponent-found','counting-down');
+  $('matchMode').textContent=MODE_LABELS[mode].toUpperCase();
+  $('matchTitle').textContent='Поиск соперника';
+  $('matchStatus').textContent='Подбираем тренировочный матч';
+  $('matchInfo').textContent='Изумрудная цитадель · '+(mode==='blitz'?'90 секунд · эликсир ×2':'3 минуты');
+  $('rivalName').textContent='Поиск…';$('rivalAvatar').textContent='?';
+  $('matchCountdown').hidden=true;
+  $('cancelSearch').textContent='Отменить поиск';
+  $('stageTag').textContent='ПОДГОТОВКА К БОЮ';
+  document.querySelector('.arena-panel').inert=true;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=true);
+  $('cancelSearch').focus();
+  beep(440,.1);
+}
+function advanceMatchmaking(dt){
+  if(!['searching','found','countdown'].includes(match.phase))return;
+  match.elapsed+=dt;
+  if(match.phase==='searching'){
+    const sec=Math.floor(match.elapsed);
+    if(sec!==match.seconds){match.seconds=sec;$('matchStatus').textContent='Подбираем тренировочный матч · '+sec+' с'}
+    if(match.elapsed>=2.4){
+      match.phase='found';match.elapsed=0;
+      $('matchmaking').classList.add('opponent-found');
+      $('matchTitle').textContent='Соперник найден!';
+      $('matchStatus').textContent='Чёрный рыцарь готов к бою';
+      $('rivalName').textContent='Чёрный рыцарь';$('rivalAvatar').textContent='♚';
+      beep(720,.16);
+    }
+  }else if(match.phase==='found'&&match.elapsed>=1.1){
+    match.phase='countdown';match.elapsed=0;match.seconds=3;
+    $('matchmaking').classList.add('counting-down');
+    $('matchTitle').textContent='Бой начинается';
+    $('matchStatus').textContent='3';
+    $('matchCountdown').hidden=false;$('matchCountdown').textContent='3';
+    $('cancelSearch').textContent='Отменить бой';
+    beep(550,.1);
+  }else if(match.phase==='countdown'){
+    if(match.elapsed>=3){
+      match.phase='battle';
+      $('matchmaking').hidden=true;
+      document.querySelector('.arena-panel').inert=false;
+      startBattle();
+      $('timer').textContent=formatTime(timeLeft);
+      canvas.focus();
+    }else{
+      const remaining=3-Math.floor(match.elapsed);
+      if(remaining!==match.seconds){match.seconds=remaining;$('matchCountdown').textContent=remaining;$('matchStatus').textContent=String(remaining);beep(550+remaining*50,.1)}
+    }
+  }
+}
+function markMatchFinished(){
+  match.phase='result';
+  document.body.classList.add('match-finished');
+}
+function resetLobby(){
+  match.phase='idle';match.elapsed=0;match.view=false;
+  playing=false;paused=false;ended=false;chosen=-1;hover=null;elixir=6;
+  modalPause=false;
+  if(!$('modal').hidden)closeModal();
+  $('matchmaking').hidden=true;
+  document.querySelector('.arena-panel').inert=false;
+  document.body.classList.remove('battle-view','match-finished');
+  lobbyElements().forEach(node=>node.inert=false);
+  document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=false);
+  timeLeft=mode==='blitz'?90:180;
+  $('timer').textContent=formatTime(timeLeft);$('timer').style.color='';
+  $('stageTag').textContent='ТВОЯ СТРАТЕГИЯ НАЧИНАЕТСЯ ЗДЕСЬ';
+  $('battleStatus').textContent='Размести фигуры. Свергни короля.';
+  $('start').innerHTML='⚔ <span>Найти бой</span><small id="startMeta">'+(mode==='blitz'?'90 секунд · эликсир ×2':mode==='chaos'?'3 минуты · магические бонусы':'3 минуты · 1 на 1')+'</small>';
+  setup();updateHand();exitGameFullscreen();$('start').focus();
+}
+function returnToLobby(){
+  if(!playing){resetLobby();return}
+  showModal('<div class="eyebrow">БОЙ ЕЩЁ ИДЁТ</div><h2 id="modalTitle">Вернуться в лобби?</h2><p>Если покинуть арену сейчас, бой будет засчитан как поражение.</p><button class="primary" id="stayInBattle">Продолжить бой</button><button class="secondary" id="surrenderBattle">Покинуть бой</button>');
+  $('stayInBattle').onclick=()=>{closeModal();if(playing&&paused)togglePause()};
+  $('surrenderBattle').onclick=()=>{closeModal();finish('loss');resetLobby()};
+}
+$('cancelSearch').onclick=()=>{if(['searching','found','countdown'].includes(match.phase))resetLobby()};
+$('leaveBattle').onclick=returnToLobby;
+$('fullscreen').onclick=()=>{
+  if(document.fullscreenElement&&document.exitFullscreen){try{Promise.resolve(document.exitFullscreen()).catch(()=>{})}catch{}match.ownsFullscreen=false}
+  else requestGameFullscreen();
+};
+document.addEventListener('fullscreenchange',updateFullscreenButton);
+document.addEventListener('keydown',e=>{
+  if(['searching','found','countdown'].includes(match.phase)){
+    if(e.key==='Escape'){e.preventDefault();resetLobby()}
+    if(e.key==='Tab'){e.preventDefault();$('cancelSearch').focus()}
+  }
+});
+if (typeof location !== 'undefined' && location.protocol === 'file:') {
+  $('downloadGame').hidden = true;
+}
+</script><script>'use strict';
+let accountUser = null;
+let pendingSave = Promise.resolve();
+const gamePersist = persist;
+const originalDefaults = {gold:1250,gems:80,trophies:320,games:0,wins:0,deployed:0,claimed:'',peakTrophies:320,trophyRewards:[]};
+const defaultDeck = ['pawn','knight','rook','frost'];
+const accountOverlay = document.createElement('div');
+accountOverlay.className = 'account-overlay';
+accountOverlay.innerHTML = `<form class="account-card"><div class="account-crown">♜</div><div class="account-brand">CHESS ROYALE</div><h1 id="account-title">Добро пожаловать!</h1><p>Войди, чтобы сохранить свой путь к короне.</p><label>Никнейм<input id="account-name" autocomplete="username" required minlength="3" maxlength="20" placeholder="Твой никнейм"></label><label>Пароль<input id="account-password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Не меньше 8 символов"></label><p id="account-error" role="alert"></p><button class="account-submit" type="submit">Войти</button><button type="button" id="account-switch">Нет аккаунта? Зарегистрироваться</button></form>`;
+document.body.append(accountOverlay);
+let registerMode = false;
+const form = accountOverlay.querySelector('form');
+const nameInput = document.getElementById('account-name');
+const passwordInput = document.getElementById('account-password');
+const errorBox = document.getElementById('account-error');
+function setMode(register) {
+  registerMode = register;
+  document.getElementById('account-title').textContent = register ? 'Создай аккаунт' : 'Добро пожаловать!';
+  accountOverlay.querySelector('.account-submit').textContent = register ? 'Зарегистрироваться' : 'Войти';
+  document.getElementById('account-switch').textContent = register ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Зарегистрироваться';
+  passwordInput.autocomplete = register ? 'new-password' : 'current-password';
+  errorBox.textContent = '';
+}
+document.getElementById('account-switch').onclick = () => setMode(!registerMode);
+async function api(path, method='GET', data) {
+  const response = await fetch(path,{ method, credentials:'same-origin', headers:method==='GET'?{}:{'Content-Type':'application/json'}, body:method==='GET'?undefined:JSON.stringify(data || {}) });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Ошибка соединения');
+  return result;
+}
+function loadAccount(data) {
+  accountUser = data.username;
+  const progress = data.progress && typeof data.progress === 'object' ? data.progress : {};
+  profile = { ...originalDefaults, ...progress };
+  profile.peakTrophies = Math.max(profile.trophies, Number(profile.peakTrophies) || 0);
+  profile.trophyRewards = Array.isArray(profile.trophyRewards) ? profile.trophyRewards.filter(Number.isFinite) : [];
+  deck = Array.isArray(progress.deck) && progress.deck.length===4 && progress.deck.every(x=>TYPES[x]) && progress.deck.some(x=>TYPES[x].kind==='unit') ? [...progress.deck] : [...defaultDeck];
+  uiProfile(); renderDeck(); setup();
+  document.querySelector('.profile').firstChild.textContent = accountUser.charAt(0).toUpperCase();
+  accountOverlay.hidden = true;
+  passwordInput.value = '';
+}
+persist = function() {
+  if (!accountUser) return;
+  const snapshot = structuredClone({...profile,deck});
+  pendingSave = pendingSave.catch(()=>{}).then(()=>api('/api/progress','PUT',snapshot)).catch(error=>{
+    toast('Прогресс не сохранён: '+error.message);
+    throw error;
+  });
+  pendingSave.catch(()=>{});
+};
+form.onsubmit = async event => {
+  event.preventDefault();errorBox.textContent='';
+  const button=form.querySelector('.account-submit');button.disabled=true;
+  try {
+    await api(registerMode?'/api/register':'/api/login','POST',{username:nameInput.value.trim(),password:passwordInput.value});
+    const data=await api('/api/me');loadAccount(data);
+  } catch(error){ errorBox.textContent=error.message; }
+  finally { button.disabled=false; }
+};
+const logoutButton = document.createElement('button');
+logoutButton.textContent='Выйти';logoutButton.className='account-logout';
+document.querySelector('footer').append(logoutButton);
+logoutButton.onclick = async () => {
+  if (playing) return toast('Заверши бой перед выходом');
+  try {
+    await pendingSave;
+    await api('/api/logout','POST');
+    accountUser=null;profile={...originalDefaults,trophyRewards:[]};deck=[...defaultDeck];uiProfile();renderDeck();setup();
+    accountOverlay.hidden=false;setMode(false);nameInput.focus();
+  } catch(error) { toast('Не удалось выйти: '+error.message); }
+};
+api('/api/me').then(loadAccount).catch(()=>{ accountOverlay.hidden=false; nameInput.focus(); });
+</script></body></html>
